@@ -3,7 +3,7 @@
 1. **Seamless Spring Cloud integration with Azure**. User can easily change into Azure backed service without changing any code. Only dependency and few configuration needed.
 2. **Least configuration**. By taking advantage of Spring boot auto config, choosing appropriate default properties based on Azure Resource Management API. Besides that, users could override these properties by providing their own.
 3. **Provision resource automatically**. If resource is non existed, it will created under user-provided subscription and resource group. This will save efforts of manually creating such resources.
-4. **Complete ecosystem for micro-service architecture**. By supporting as many Azure service as possible, users could enjoy full benefits provided by Spring Cloud without coupling with one specific cloud provider.
+4. **Complete ecosystem for micro-service architecture**. By supporting as many Azure service as possible, users could enjoy full benefits provided by Spring Cloud without tightly coupling with one specific cloud provider.
 
 ## Planned feature
 
