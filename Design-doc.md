@@ -1,9 +1,9 @@
 ## Design goal and decision
 
-1. **Seamless Spring Cloud integration with Azure**. User can easily change into Azure backed service without changing any code. Only dependency and few configuration needed.
-2. **Least configuration**. By taking advantage of Spring boot auto config, choosing appropriate default properties based on Azure Resource Management API. Besides that, users could override these properties by providing their own.
-3. **Provision resource automatically**. If resource is non existed, it will created under user-provided subscription and resource group. This will save efforts of manually creating such resources.
-4. **Complete ecosystem for micro-service architecture**. By supporting as many Azure service as possible, users could enjoy full benefits provided by Spring Cloud without tightly coupling with one specific cloud provider.
+1. **Seamless Spring Cloud integration with Azure**. Users can easily adopt Azure services without having to modify existing code. Only dependencies and a few configuration settings are needed.
+2. **Least configuration**. This is done by taking advantage of Spring boot auto config to preconfigure default properties values based on Azure Resource Management API. Users can override these properties with their own.
+3. **Provision resource automatically**. If resources are not existed, our modules will create them under user specified subscription and resource group.
+4. **No cloud vendor lock in**. With our modules, users can easily consume Azure services as well as benefit from conveniences provided by Spring Cloud, without getting locked in with one specific cloud vendor.
 
 ## Planned feature
 
