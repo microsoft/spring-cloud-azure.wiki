@@ -1,0 +1,1 @@
+Azure provide multiple messaging services but with different API.
