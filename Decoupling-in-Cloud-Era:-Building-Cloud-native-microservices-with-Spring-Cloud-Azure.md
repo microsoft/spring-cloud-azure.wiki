@@ -49,6 +49,12 @@ How to choose service discovery solution should be evaluated in several aspects:
 
 Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it you.  Examples of DiscoveryClient implementations include Spring Cloud Netflix Eureka, Spring Cloud Consul Discovery, and Spring Cloud Zookeeper Discovery. You should choose concrete implementation based on your user case.
 
+## Spring Cloud Stream for message-driven architecture
+
+Nowadays, everything cloud be considered as a message. So various messaging middle-wares get birth with their own message format and API. It's a disaster to make all these middle-ware communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert to standard message and vice versa. Now you have grasp the core design principle of Spring Integration. 
+
+However, Spring Integration is still low level, and with a not so cool name and many confusing terminology, so I believe nobody would want to use it directly. So Spring Cloud Stream based on standard message format and various adapter provided by Spring integration, works on a high level to produce, process and consume message in an easy way. It looks like unix pipe, you just need to worry about how to process message. Message will come and go as you expected.     
+
 ## Spring Cloud Azure
 Spring Cloud Azure follows best practice and common abstraction provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config low level Azure service specific properties. With this, users just need to understand the specific Azure Service in high level to use this service, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. The detailed design motivation is as below:
 
