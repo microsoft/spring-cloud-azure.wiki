@@ -87,3 +87,9 @@ determine which partition is owned by which consumer. When a new consumer starts
 from most heavy-loaded consumer to achieve workload balancing.
 
 #### Checkpoint support
+
+In a distributed publish-subscribe messaging system, there're three messaging semantics: at-least-once, at-most-once and exactly-once. For now, we only consider consumer side:
+* At least once semantics: If the consumer receives the message, then processes it. After processing finished, it sends acknowledgement to message broker. But if before sending acknowledgement, the consumer is down, then the message will be resent to guarantee at least once consuming since broke has no idea whether consumer received the message or not. In this case, consumer may process one message multiple times. This rely on `manual` checkpoint mode provided by event hub binder to do manual checkpoint after processing the message.
+* At most once semantics: If the consumer receives the message, then sends acknowledgement to message broker immediately. Then it starts processing. But if the consumer is down during processing, then the message will not be resent again since broken think consumer already received the message. In this case, consumer processes one message at most once, but it may miss some messages due to processing failure. The is default `batch` checkpoint mode supported by event hub binder.
+* Exactly once semantics: With at least once semantics, we can have a unique message id to deduplicate already processed message. Or we can have idempotent message processing. 
+By exposing `checkpointer` through custom message header, event hub binder could support different message consuming semantics.
