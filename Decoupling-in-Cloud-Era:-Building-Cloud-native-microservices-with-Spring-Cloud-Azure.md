@@ -19,7 +19,18 @@ Cloud Native is a style of application development that encourages easy adoption
 11. **Logs** - Treat logs as event streams
 12. **Admin processes** - Run admin/management tasks as one-off processes
 
-## Microservice
+## Micro-service
+
+### Spring Cloud Config for centralized config manangement
+
+To meet the requirement of `Store config in environment` and micro-service architecture, we need to put all services' config in one centralized place. Beside this, we also need the following feature:
+
+1. Support multiple environment such as dev, test and prod.
+2. Transparent config fetching. These centralized config should be fetched automatically without any user coding.
+3. Automatic property refresh when property changes. Service should be notified by such change and reload new property.
+4. Maintain change history and easily to revert to older version.  
+
+Fortunately, Spring Cloud Config supports all the above feature. For more details, please refer Spring cloud config. 
 
 ## Spring Cloud Azure
 Spring Cloud Azure follows best practice and common abstraction provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config low level Azure service specific properties. With this, users just need to understand the specific Azure Service in high level to use this service, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. The detailed design motivation is as below:
@@ -33,3 +44,5 @@ Spring Cloud Azure follows best practice and common abstraction provided by Spri
 One of things developers hate doing is configuration. Before configuring each property, developers need to go through the documentation and understand each property's meaning, and then most of time, carefully copy each property from some place and paste into application's property file. However, it's not done yet, we need to properly comment each property to make other developers to know which one to change in which scenario and avoid these things have been changed by accident. That's the pain point we need to solve, so have auto config based on Spring boot's auto config. If you want to use event hub, you don't need to understand what's connection string, you just to provider event hub namespace(like Kafka cluster name) and event hub name(like Kafka topic name), other things will be auto configured. Of course, you have the ability to provide your customized config.   
 
 One great benefit of cloud is programmable api to create and query resource you own. This is key to automation. Based Azure resource manager, Spring cloud azure provides automatic resource provision. The resource has a broader range than you expect, one example is consumer group of event hub. When you have a new service acting as another new consumer group, you really don't want to create this consumer group manually.
+
+### Spring Cloud Stream Binder with Event Hub
