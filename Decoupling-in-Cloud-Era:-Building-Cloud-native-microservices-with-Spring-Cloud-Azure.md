@@ -32,6 +32,23 @@ To meet the requirement of `Store config in environment` and micro-service archi
 
 Fortunately, Spring Cloud Config supports all the above feature. For more details, please refer Spring cloud config. 
 
+## Spring Cloud Discovery for service registry and discovery
+Service discovery is a key component of most distributed systems and service oriented architectures. The problem seems simple at first: How do clients determine the IP and port for a service that exist on multiple hosts? Things get more complicated as you start deploying more services and in cloud environment. 
+
+There are two sides to the problem of locating services. Service Registration and Service Discovery.
+
+* Service Registration - The process of a service registering its location in a central registry. It usually register its host and port and sometimes authentication credentials, protocols, versions numbers, and/or environment details.
+* Service Discovery - The process of a client application querying the central registry to learn of the location of services.
+
+How to choose service discovery solution should be evaluated in several aspects:
+
+* Monitoring - What happens when a registered service fails? Sometimes it is unregistered immediately, after a timeout, or by another process. Services are usually required to implement a heartbeating mechanism to ensure liveness and clients typically need to be able to handle failed services reliably.
+* Load Balancing - If multiple services are registered, how do all the clients balance the load across the services? If there is a master, can it be deteremined by a client correctly?
+* Integration Style - Does the registry only provide a few language bindings, for example, only Java? Does integrating require embedding registration and discovery code into your application or is a sidekick process an option?
+* Availability Concerns - Can you lose a node and still function? Can it be upgraded without incurring an outage? The registry will grow to be a central part of your architecture and could be a single point of failure.
+
+Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it you.  Examples of DiscoveryClient implementations include Spring Cloud Netflix Eureka, Spring Cloud Consul Discovery, and Spring Cloud Zookeeper Discovery. You should choose concrete implementation based on your user case.
+
 ## Spring Cloud Azure
 Spring Cloud Azure follows best practice and common abstraction provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config low level Azure service specific properties. With this, users just need to understand the specific Azure Service in high level to use this service, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. The detailed design motivation is as below:
 
