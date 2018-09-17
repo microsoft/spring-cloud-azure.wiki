@@ -5,4 +5,20 @@ Spring is famous for dependency injection feature to help Java developer to buil
 ## Cloud native
 Cloud Native is a style of application development that encourages easy adoption of best practices in the areas of continuous delivery and value-driven development. A related discipline is that of building 12-factor Apps in which development practices are aligned with delivery and operations goals, for instance by using declarative programming and management and monitoring. Spring Cloud facilitates these styles of development in a number of specific ways and the starting point is a set of features that all components in a distributed system either need or need easy access to when required. As I understand, when your application is cloud-native, it will become easy to migrate and operate in cloud service. 
 
+### 12 Factor
+1. **Codebase** - One codebase tracked in revision control, many deploys
+2. **Dependencies** - Explicitly declare and isolate dependencies
+3. **Config** - Store config in the environment
+4. **Backing services** - Treat backing services as attached resources
+5. **Build, release, run** - Strictly separate build and run stages
+6. **Processes** - Execute the app as one or more stateless processes
+7. **Port binding** - Export services via port binding
+8. **Concurrency** - Scale out via the process model
+9. **Disposability** - Maximize robustness with fast startup and graceful shutdown
+10. **Dev/prod parity** - Keep development, staging, and production as similar as possible
+11. **Logs** - Treat logs as event streams
+12. **Admin processes** - Run admin/management tasks as one-off processes
+
 ## Microservice
+
+## Spring Cloud Azure
