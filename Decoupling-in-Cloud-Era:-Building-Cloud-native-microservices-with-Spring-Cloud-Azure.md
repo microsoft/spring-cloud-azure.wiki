@@ -97,3 +97,8 @@ By exposing `checkpointer` through custom message header, event hub binder could
 ### Spring resource with Azure Storage blob
 
 Spring resource provide a common interface to manipulate stream based resource, such as `UrlResource`, `ClassPathResource` and `FileSystemResource`. It's obvious that Azure storage blob is a good fit for this as `BlobResource`. In this `Resource`, all implementation details are hidden and missing file will be automatically created. 
+
+### Spring Cloud Azure on Github
+This project is open source. You can contribute and submit issue here. Please star if you like it.
+
+## Reference
