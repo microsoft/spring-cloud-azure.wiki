@@ -68,4 +68,6 @@ One of things developers hate doing is configuration. Before configuring each pr
 
 One great benefit of cloud is programmable api to create and query resource you own. This is key to automation. Based Azure resource manager, Spring cloud azure provides automatic resource provision. The resource has a broader range than you expect, one example is consumer group of event hub. When you have a new service acting as another new consumer group, you really don't want to create this consumer group manually.
 
-### Spring Cloud Stream Binder with Event Hub
+### Spring Cloud Stream Binder with Event Hub and Service Bus Topic
+
+We have talked the benefits of Spring Cloud Stream. Let's suppose you have used this project, but you want to migrate to Azure. You might used Kafka or RabbitMQ binder, but it seems that Azure doesn't provide such managed Kafka or RabbitMQ offering. Then how could you migrate without little change effort? Actually, you don't which message middle-ware you actually use, you just want to have one thing provide similar function and performance requirement. So you can just change the dependency from kafka binder into event hub binder without any code change.   
