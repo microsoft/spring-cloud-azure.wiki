@@ -68,6 +68,22 @@ One of things developers hate doing is configuration. Before configuring each pr
 
 One great benefit of cloud is programmable api to create and query resource you own. This is key to automation. Based Azure resource manager, Spring cloud azure provides automatic resource provision. The resource has a broader range than you expect, one example is consumer group of event hub. When you have a new service acting as another new consumer group, you really don't want to create this consumer group manually.
 
-### Spring Cloud Stream Binder with Event Hub and Service Bus Topic
+### Spring Cloud Stream Binder with Event Hub
 
-We have talked the benefits of Spring Cloud Stream. Let's suppose you have used this project, but you want to migrate to Azure. You might used Kafka or RabbitMQ binder, but it seems that Azure doesn't provide such managed Kafka or RabbitMQ offering. Then how could you migrate without little change effort? Actually, you don't which message middle-ware you actually use, you just want to have one thing provide similar function and performance requirement. So you can just change the dependency from kafka binder into event hub binder without any code change.   
+We have talked the benefits of Spring Cloud Stream. Let's suppose you have used this project, but you want to migrate to Azure. You might used Kafka or RabbitMQ binder, but it seems that Azure doesn't provide such managed Kafka or RabbitMQ offering. Then how could you migrate without little change effort? Actually, you don't which message middle-ware you actually use, you just want to have one thing provide similar function and performance requirement. So you can just change the dependency from kafka binder into event hub binder without any code change. 
+
+#### Consumer Group
+
+Event Hub provides similar support of consumer group as Apache Kafka, but with slight different logic. While Kafka 
+stores all committed offsets in the broker, you have to store offsets of event hub messages 
+being processed manually. Event Hub SDK provide the function to store such offsets inside Azure Storage Account. So 
+that's why you have to fill `spring.cloud.stream.eventhub.checkpoint-storage-account`.
+
+#### Partitioning Support
+
+Event Hub provides similar concept of physical partition as Kafka. But unlike Kafka's auto rebalancing between 
+consumers and partitions, Event Hub provides a kind of preemptive mode. Storage account acts as lease to 
+determine which partition is owned by which consumer. When a new consumer starts, it will try to steal some partitions 
+from most heavy-loaded consumer to achieve workload balancing.
+
+#### Checkpoint support
