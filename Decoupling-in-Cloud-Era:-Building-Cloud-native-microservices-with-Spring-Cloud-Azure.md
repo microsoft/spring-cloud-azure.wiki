@@ -93,3 +93,7 @@ In a distributed publish-subscribe messaging system, there're three messaging se
 * At most once semantics: If the consumer receives the message, then sends acknowledgement to message broker immediately. Then it starts processing. But if the consumer is down during processing, then the message will not be resent again since broken think consumer already received the message. In this case, consumer processes one message at most once, but it may miss some messages due to processing failure. The is default `batch` checkpoint mode supported by event hub binder.
 * Exactly once semantics: With at least once semantics, we can have a unique message id to deduplicate already processed message. Or we can have idempotent message processing. 
 By exposing `checkpointer` through custom message header, event hub binder could support different message consuming semantics.
+
+### Spring resource with Azure Storage blob
+
+Spring resource provide a common interface to manipulate stream based resource, such as `UrlResource`, `ClassPathResource` and `FileSystemResource`. It's obvious that Azure storage blob is a good fit for this as `BlobResource`. In this `Resource`, all implementation details are hidden and missing file will be automatically created. 
