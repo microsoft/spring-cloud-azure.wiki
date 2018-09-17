@@ -22,3 +22,9 @@ Cloud Native is a style of application development that encourages easy adoption
 ## Microservice
 
 ## Spring Cloud Azure
+Spring Cloud Azure follows best practice and common abstraction provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config low level Azure service specific properties. With this, users just need to understand the specific Azure Service in high level to use this service, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. The detailed design motivation is as below:
+
+1. **Seamless Spring Cloud integration with Azure**. Users can easily adopt Azure services without having to modify existing code. Only dependencies and a few configuration settings are needed.
+2. **Least configuration**. This is done by taking advantage of Spring boot auto config to preconfigure default properties values based on Azure Resource Management API. Users can override these properties with their own.
+3. **Provision resource automatically**. If resources are not existed, our modules will create them under user specified subscription and resource group.
+4. **No cloud vendor lock in**. With our modules, users can easily consume Azure services as well as benefit from conveniences provided by Spring Cloud, without getting locked in with one specific cloud vendor.
