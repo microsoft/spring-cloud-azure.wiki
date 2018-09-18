@@ -21,7 +21,7 @@ Cloud Native is a style of application development that encourages easy adoption
 Spring cloud implements microservice architecture patterns and help us follow the cloud native best practices. In my opinion, Spring Cloud's unique value could be represented in several aspects:
 
 1. Define a common abstraction for frequently used patterns. This is another beautiful application of Spring's decoupling philosophy. It's not tight coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
-2. Modular component. Many people think Spring Cloud a packaged solution at their first impression. Acutally, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
+2. Modular component. Many people think Spring Cloud as a packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
 
 Let's focus on some modules at the moment.
 
@@ -125,8 +125,6 @@ For more details, please refer [Spring Resource with Azure Storage doc].  Also y
 
 ### Spring Cloud Azure on Github
 This project is open source. You can contribute and submit issue [here](https://github.com/Microsoft/spring-cloud-azure). Please star if you like it.
-
-## Reference
 
 [Exactly once]: https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/
 [Spring Resource with Azure Storage doc]: https://github.com/Microsoft/spring-cloud-azure/tree/release/1.0.0.M2/spring-cloud-azure-starters/spring-azure-starter-storage
