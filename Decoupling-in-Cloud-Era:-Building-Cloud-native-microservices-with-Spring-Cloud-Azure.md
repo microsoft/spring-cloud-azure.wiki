@@ -2,24 +2,23 @@
 
 Spring is famous for dependency injection feature to help Java developer to build loose coupling system. Put simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud gain increasing popularity in recent year, combining the auto-scaling features provided by public cloud service and loose coupling with specific cloud vendor become another interesting challenge. Luckily, we have Spring Cloud, which provides tools for developers to quickly build some of the common patterns in distributed systems and micro-service driven architecture style. Some well-known are centralized configuration management via Spring Cloud config, service register and discover via Spring Cloud Discovery, message-driven via Spring Cloud Stream and distributed tracing and monitoring via Spring Cloud Seluth. Besides that, Spring Cloud could help build cloud native application much more easily. Then, let's move forward to see what's cloud native.
 
-## Cloud native
-Cloud Native is a style of application development that encourages easy adoption of best practices in the areas of continuous delivery and value-driven development. A related discipline is that of building 12-factor Apps in which development practices are aligned with delivery and operations goals, for instance by using declarative programming and management and monitoring. Spring Cloud facilitates these styles of development in a number of specific ways and the starting point is a set of features that all components in a distributed system either need or need easy access to when required. As I understand, when your application is cloud-native, it will become easy to migrate and operate in cloud service. 
+## Cloud native and microservice
 
-### 12 Factor
-1. **Codebase** - One codebase tracked in revision control, many deploys
-2. **Dependencies** - Explicitly declare and isolate dependencies
-3. **Config** - Store config in the environment
-4. **Backing services** - Treat backing services as attached resources
-5. **Build, release, run** - Strictly separate build and run stages
-6. **Processes** - Execute the app as one or more stateless processes
-7. **Port binding** - Export services via port binding
-8. **Concurrency** - Scale out via the process model
-9. **Disposability** - Maximize robustness with fast startup and graceful shutdown
-10. **Dev/prod parity** - Keep development, staging, and production as similar as possible
-11. **Logs** - Treat logs as event streams
-12. **Admin processes** - Run admin/management tasks as one-off processes
+Let's check Martin Fowler's definition of `microservice` first:
 
-## Micro-service
+> the microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
+
+Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been applied in the IT development world for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is not hard to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native application development approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
+
+Cloud Native is a style of application development that encourages easy adoption of best practices in the areas of continuous delivery and value-driven development. It is a term used to develop applications that can work efficiently in a cloud environment. 
+
+> A native cloud application is a program that is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
+
+Tweleve-Factor App, forwarded by Heroku, is a methodology describing characteristics expected from a modern cloud-ready application. Interestingly, these factors are equally applicable for microservices as well. By combining best practices of cloud native and design philosophy of microservice, you could build a system enjoy maximal benefits provided by cloud environment.
+
+## Spring Cloud
+
+Spring cloud implements microservice architecture patterns and help us follow the cloud native best practices. 
 
 ### Spring Cloud Config for centralized config manangement
 
@@ -121,3 +120,5 @@ public interface Resource extends InputStreamSource {
 This project is open source. You can contribute and submit issue here. Please star if you like it.
 
 ## Reference
+
+https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/
