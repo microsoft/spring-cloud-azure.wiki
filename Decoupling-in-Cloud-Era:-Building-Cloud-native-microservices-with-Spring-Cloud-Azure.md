@@ -4,17 +4,38 @@ Spring is famous for dependency injection feature to help Java developer to buil
 
 ## Cloud native and microservice
 
+### What exactly is "Cloud Native"
+Even I have seen this term hundred times, it's still not an easy question. Cloud native is a lot more than just signing up with a cloud provider and using it to run your existing applications. It affects the design, implementation, deployment, and operation of your application. Let's look at two popular definitions first:
+
+Pivotal, the software company that offers the popular Spring framework and a cloud platform, describes cloud native as:
+> Cloud native is an approach to building and running applications that fully exploit the advantages of the cloud computing model.
+
+The Cloud Native Computing Foundation, an organization that aims to create and drive the adoption of the cloud-native programming paradigm, defines cloud-native as:
+> Cloud native computing uses an open source software stack to be:
+> 1. Containerized. Each part (applications, processes, etc) is packaged in its own container. This facilitates reproducibility, transparency, and resource isolation.
+> 2. Dynamically orchestrated. Containers are actively scheduled and managed to optimize resource utilization.
+> 3. Microservices-oriented. Applications are segmented into microservices. This significantly increases the overall agility and maintainability of applications.
+
+Let's try to summarize both definitions:
+> An approach that builds software applications as microservices and runs them on a containerized and dynamically orchestrated platform to utilize the advantages of the cloud computing model.”
+
+This is much more clear except for `utilize the advantages of the cloud computing model`. Put it in other words:
+
+> A cloud native application is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
+
+### What exactly is "Microservice"
 Let's check Martin Fowler's definition of `microservice` first:
 
 > the microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
 
 Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been applied in the IT development world for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is not hard to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native application development approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
 
-Cloud Native is a style of application development that encourages easy adoption of best practices in the areas of continuous delivery and value-driven development. It is a term used to develop applications that can work efficiently in a cloud environment. 
-
-> A native cloud application is a program that is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
-
-[Tweleve-Factor App], forwarded by Heroku, is a methodology describing characteristics expected from a modern cloud-ready application. Interestingly, these factors are equally applicable for microservices as well. By combining best practices of cloud native and design philosophy of microservice, you could build a system enjoying maximal benefits provided by cloud environment.
+Microservice has several benefits and also can take full advantage of cloud environment:
+1. Resilience.
+2. Scaling.
+3. Ease of deployment.
+4. Composablility
+5. Optimizing for replaceablity
 
 ## Spring Cloud
 
