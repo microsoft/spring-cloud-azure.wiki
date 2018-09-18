@@ -1,6 +1,6 @@
 ## Introduction
 
-Spring is famous for dependency injection feature to help Java developer to build loose coupling system. Put simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud gain increasing popularity in recent year, combining the auto-scaling features provided by public cloud service and loose coupling with specific cloud vendor become another interesting challenge. Luckily, we have Spring Cloud, which provides tools for developers to quickly build some of the common patterns in distributed systems and micro-service driven architecture style. Some well-known are centralized configuration management via Spring Cloud config, service register and discover via Spring Cloud Discovery, message-driven via Spring Cloud Stream and distributed tracing and monitoring via Spring Cloud Seluth. Besides that, Spring Cloud could help build cloud native application much more easily. Then, let's move forward to see what's cloud native.
+Spring is famous for dependency injection feature to help Java developer to build loose coupling system. Put simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud gain increasing popularity in recent year, combining the auto-scaling features provided by public cloud service and loose coupling with specific cloud vendor become another interesting challenge. Luckily, we have Spring Cloud, which provides tools for developers to quickly build some of the common patterns in distributed systems and micro-service driven architecture style. Some well-known patterns such as centralized configuration management, service register and discover message-driven archiecture and distributed tracing are all supported by Spring Cloud. Besides that, Spring Cloud could help build cloud native application much more easily. Then, let's move forward to see what's cloud native.
 
 ## Cloud native and microservice
 
@@ -14,13 +14,17 @@ Cloud Native is a style of application development that encourages easy adoption
 
 > A native cloud application is a program that is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
 
-Tweleve-Factor App, forwarded by Heroku, is a methodology describing characteristics expected from a modern cloud-ready application. Interestingly, these factors are equally applicable for microservices as well. By combining best practices of cloud native and design philosophy of microservice, you could build a system enjoy maximal benefits provided by cloud environment.
+Tweleve-Factor App, forwarded by Heroku, is a methodology describing characteristics expected from a modern cloud-ready application. Interestingly, these factors are equally applicable for microservices as well. By combining best practices of cloud native and design philosophy of microservice, you could build a system enjoying maximal benefits provided by cloud environment.
 
 ## Spring Cloud
 
-Spring cloud implements microservice architecture patterns and help us follow the cloud native best practices. 
+Spring cloud implements microservice architecture patterns and help us follow the cloud native best practices. In my opinion, Spring Cloud's unique value could be represented in several aspects:
 
-### Spring Cloud Config for centralized config manangement
+1. Define a common abstraction for frequently used patterns. This is another beautiful application of Spring's decoupling philosophy. It's not tight coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
+2. Modular component. Many people think Spring Cloud a packaged solution at their first impression. Acutally, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
+3. Spring boot based auto config. 
+
+### Spring Cloud Config for centralized config management
 
 To meet the requirement of `Store config in environment` and micro-service architecture, we need to put all services' config in one centralized place. Beside this, we also need the following feature:
 
