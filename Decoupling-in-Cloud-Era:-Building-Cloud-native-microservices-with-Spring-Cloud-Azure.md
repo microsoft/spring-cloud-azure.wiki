@@ -17,7 +17,7 @@ The Cloud Native Computing Foundation, an organization that aims to create and d
 > 3. Microservices-oriented. Applications are segmented into microservices. This significantly increases the overall agility and maintainability of applications.
 
 Let's try to summarize both definitions:
-> An approach that builds software applications as microservices and runs them on a containerized and dynamically orchestrated platform to utilize the advantages of the cloud computing model.”
+> An approach that builds software applications as microservices and runs them on a containerized and dynamically orchestrated platform to utilize the advantages of the cloud computing model.
 
 This is much more clear except for `utilize the advantages of the cloud computing model`. Let's try to explain it in another way:
 
@@ -44,7 +44,7 @@ Key benefits as below:
 
 ## Spring Cloud
 
-In order to implement microservice architecture easily, industry has identified some common patterns to help this. Some well-known patterns such as centralized configuration management, service discover, asynchronous message-driven and distributed tracing. Spring cloud puts these microservice architecture patterns into practice and helps us follow the cloud native best practices. Besides this, Spring Cloud's unique value could be represented in several aspects:
+In order to implement microservice architecture easily, industry has identified some common patterns to help this. Some well-known patterns such as centralized configuration management, service discover, asynchronous message-driven and distributed tracing. Spring Cloud puts these microservice architecture patterns into practice and helps us follow the cloud native best practices. Besides this, Spring Cloud's unique value could be represented in several aspects:
 
 1. Define a common abstraction for frequently used patterns. This is another beautiful application of Spring's decoupling philosophy. Each pattern is not tightly coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
 2. Modular component. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
