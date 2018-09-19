@@ -33,18 +33,18 @@ But I love another simple one:
 
 `Small and focused` is the application of Single Responsibility. One service just need to do one thing well. `Autonomous` means that one service is a separate deployable entity.
 
-Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been applied in the IT development world for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is not hard to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native application development approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
+Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been there for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is easy to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
 
 Key benefits as below:
 1. **Resilience**. One component's failure shouldn't take down the whole system. This is usually achieved by defining clear service boundary.
 2. **Scaling**. You don't need to scale everything together when only one part is constrained in performance.
-3. **Ease of deployment**. Making a change to a single service can speed the release cycle and make the troubleshooting easier.
-4. **Composablility**. Since each service focus on one thing, it's easy to reuse them like unix pipeline.
+3. **Ease of deployment**. Making a change to a single service can speed the release cycle and smooth the troubleshooting process.
+4. **Composablility**. Since each service focuses on one thing, it's easy to reuse them like unix pipeline.
 5. **Optimizing for replaceablity**. One small individual service is easier to replaced with a better implementation or technology.
 
 ## Spring Cloud
 
-In order to face challenges brought by microservice, industry has defined some common patterns to solve this. Some well-known patterns such as centralized configuration management, service register and discover message-driven archiecture and distributed tracing. Spring cloud puts these microservice architecture patterns into practice and helps us follow the cloud native best practices. Besides this, Spring Cloud's unique value could be represented in several aspects:
+In order to implement microservice architecture easily, industry has identified some common patterns to help this. Some well-known patterns such as centralized configuration management, service discover, asynchronous message-driven and distributed tracing. Spring cloud puts these microservice architecture patterns into practice and helps us follow the cloud native best practices. Besides this, Spring Cloud's unique value could be represented in several aspects:
 
 1. Define a common abstraction for frequently used patterns. This is another beautiful application of Spring's decoupling philosophy. Each pattern is not tightly coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
 2. Modular component. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
@@ -62,7 +62,7 @@ To meet the requirement of `Store config in environment` and micro-service archi
 
 Spring Cloud Config supports all these features by using two simple annotation. What you need is annotate @EnableConfigServer in config service and include starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
 
-### Spring Cloud Discovery for service registry and discovery
+### Service Discovery via Spring Cloud Discovery 
 Service discovery is a key component of most distributed systems and service oriented architectures. The problem seems simple at first: How do clients determine the IP and port for a service that exist on multiple hosts? Things get more complicated as you start deploying more services and in cloud environment. 
 
 There are two sides to the problem of locating services. Service Registration and Service Discovery.
@@ -77,9 +77,9 @@ How to choose service discovery solution should be considered in several aspects
 * Integration Style - Does the registry only provide a few language bindings, for example, only Java? Does integrating require embedding registration and discovery code into your application or is a sidekick process an option?
 * Availability Concerns - Can you lose a node and still function? Can it be upgraded without incurring an outage? The registry will grow to be a central part of your architecture and could be a single point of failure.
 
-Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it you.  Examples of discovery implementations include [Spring Cloud Discovery Eureka] and [Spring Cloud Discovery Zookeeper]. You should choose concrete implementation based on your user case. For more details, please refer [Spring cloud Discovery doc]. 
+Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it work.  Examples of discovery implementations include [Spring Cloud Discovery Eureka] and [Spring Cloud Discovery Zookeeper]. You should choose concrete implementation based on your user case. For more details, please refer [Spring cloud Discovery doc]. 
 
-### Spring Cloud Stream for message-driven architecture
+### Message-driven architecture via Spring Cloud Stream
 
 Nowadays, everything cloud be considered as a message. So various messaging middle-wares get birth with their own message format and API. It's a disaster to make all these middle-ware communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert to standard message and vice versa. Now you have grasp the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
 1. Provide a simple model for implementing complex enterprise integration solutions.
