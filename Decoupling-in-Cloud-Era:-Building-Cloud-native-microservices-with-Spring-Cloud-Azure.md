@@ -1,6 +1,6 @@
 ## Introduction
 
-Spring is famous for dependency injection feature to help Java developer to build loose coupling system. Put simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud gain increasing popularity in recent year, combining the auto-scaling features provided by public cloud service and loose coupling with specific cloud vendor become another interesting challenge. Luckily, we have Spring Cloud, which provides tools for developers to quickly build some of the common patterns in distributed systems and micro-service driven architecture style. Some well-known patterns such as centralized configuration management, service register and discover message-driven archiecture and distributed tracing are all supported by Spring Cloud. Besides that, Spring Cloud could help build cloud native application much more easily. Then, let's move forward to see what's cloud native.
+Spring is famous for dependency injection feature to help Java developer to build loose coupling system. Put simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud gain increasing popularity in recent year, combining the auto-scaling features provided by public cloud service and loose coupling with specific cloud vendor become another interesting challenge. Then, let's move forward to see what's cloud native.
 
 ## Cloud native and microservice
 
@@ -39,7 +39,9 @@ Microservice has several benefits and also can take full advantage of cloud envi
 
 ## Spring Cloud
 
-Spring cloud implements microservice architecture patterns and help us follow the cloud native best practices. In my opinion, Spring Cloud's unique value could be represented in several aspects:
+In order to face challenges brought by microservice, we have define some common patterns to solve this. Some well-known patterns such as centralized configuration management, service register and discover message-driven archiecture and distributed tracing.
+
+Spring cloud put these microservice architecture patterns into practice and help us follow the cloud native best practices. In my opinion, Spring Cloud's unique value could be represented in several aspects:
 
 1. Define a common abstraction for frequently used patterns. This is another beautiful application of Spring's decoupling philosophy. It's not tight coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
 2. Modular component. Many people think Spring Cloud as a packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
