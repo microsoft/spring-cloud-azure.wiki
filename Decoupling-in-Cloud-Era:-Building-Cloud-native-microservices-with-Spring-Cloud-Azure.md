@@ -28,14 +28,19 @@ Let's check Martin Fowler's definition of `microservice` first:
 
 > microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
 
+But I love another simple one:
+> Microservices are small, focused and autonomous services that work together.
+
+`Small and focused` is the application of Single Responsibility. One service just need to do one thing well. `Autonomous` means that one service is a separate deployable entity.
+
 Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been applied in the IT development world for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is not hard to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native application development approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
 
-Microservice has several benefits and also can take full advantage of cloud environment:
-1. Resilience.
-2. Scaling.
-3. Ease of deployment.
-4. Composablility
-5. Optimizing for replaceablity
+Key benefits as below:
+1. **Resilience**. One component's failure shouldn't take down the whole system. This is usually achieved by defining clear service boundary.
+2. **Scaling**. You don't need to scale everything together when only one part is constrained in performance.
+3. **Ease of deployment**. Making a change to a single service can speed the release cycle and make the troubleshooting easier.
+4. **Composablility**. Since each service focus on one thing, it's easy to reuse them like unix pipeline.
+5. **Optimizing for replaceablity**. One small individual service is easier to replaced with a better implementation or technology.
 
 ## Spring Cloud
 
