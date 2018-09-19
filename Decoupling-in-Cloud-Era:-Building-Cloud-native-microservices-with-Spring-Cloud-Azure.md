@@ -81,10 +81,11 @@ Spring Cloud provides a common abstraction for both registration and discovery, 
 
 ### Message-driven architecture via Spring Cloud Stream
 
-Nowadays, everything cloud be considered as a message. So various messaging middle-wares get birth with their own message format and API. It's a disaster to make all these middle-ware communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert to standard message and vice versa. Now you have grasp the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
+Nowadays, everything cloud be considered as a message. So various messaging middle-wares get birth with their own message formats and APIs. It's a disaster to make all these middle-wares communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert between their message format and standard message. Now you have grasped the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
 1. Provide a simple model for implementing complex enterprise integration solutions.
 2. Facilitate asynchronous, message-driven behavior within a Spring-based application.
 3. Promote intuitive, incremental adoption for existing Spring users.
+
 And guided by the following principles:
 
 1. Components should be loosely coupled for modularity and testability.
@@ -96,15 +97,17 @@ For more details, please refer [Spring Integration doc].
 However, Spring Integration is still at low level, and with a not so cool name and many confusing terminology, so I believe nobody would want to use it directly. So Spring Cloud Stream based on standard message format and various adapters provided by Spring integration, works at a high level abstraction to produce, process and consume message in an easy way. It looks like unix pipe, you just need to worry about how to process message. Message will come and go as you expected. For more details, please refer [Spring Cloud Stream doc].
 
 ## Spring Cloud Azure
-Spring Cloud Azure follows best practices and common abstractions provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config Azure service specific properties. With this, users just need to understand Azure Service in high level to use this service, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you only need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. The detailed design motivations are as below:
+Spring Cloud Azure follows best practices and common abstractions provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config Azure service specific properties. With this, users just need to understand Azure Service in high level to use it, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you only need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. 
+
+The detailed design motivations are as below:
 
 1. **Seamless Spring Cloud integration with Azure**. Users can easily adopt Azure services without having to modify existing code. Only dependencies and a few configuration settings are needed.
 2. **Least configuration**. This is done by taking advantage of Spring boot auto config to preconfigure default properties values based on Azure Resource Management API. Users can override these properties with their own.
 3. **Provision resource automatically**. If resources are not existed, our modules will create them under user specified subscription and resource group.
 4. **No cloud vendor lock in**. With our modules, users can easily consume Azure services as well as benefit from conveniences provided by Spring Cloud, without getting locked in with one specific cloud vendor.
 
-### Auto config and automatic resource provision with Azure Resource Manager
-One of things developers hate doing is configuration. Before configuring each property, developers need to go through the documentation and fully understand each property's meaning, then carefully copy each property from some place and paste into application's property file. However, it's not done yet, they also need to properly comment each property to make other developers to know which one to change in which scenario and avoid these things have been changed by accident. That's the pain point we need to solve, so we have auto config based on Spring boot. If you want to use event hub, you don't need to understand what's connection string, you just to provider event hub namespace(like Kafka cluster name) and event hub name(like Kafka topic name), other things will be auto configured. Of course, you have the ability to provide your customized config to override default ones.   
+### Auto config and resource provision with Azure Resource Manager
+One of things developers hate doing is configuration. Before configuring each property, developers need to go through the documentation and fully understand each property's meaning, then carefully copy each property from some place and paste into application's property file. However, it's not done yet, they also need to properly comment each property to make other developers to know which one to change in which scenario and avoid mistaken changes. That's the pain point we need to solve, so we have auto config based on Spring boot. If you want to use event hub, you don't need to understand what's connection string, you just fill event hub namespace(like Kafka cluster name) and event hub name(like Kafka topic name), other things will be auto configured. Of course, you have the ability to provide your customized config to override default ones.   
 
 One great benefit of cloud is programmable API to create and query resource you own. This is the key to automation. Based on Azure resource manager, Spring Cloud Azure provides automatic resource provision. The resource has a broader range than you expect, one example is consumer group of event hub. When you have a new service acting as another new consumer group, you really don't want to create this consumer group manually.
 
@@ -114,8 +117,7 @@ We have talked the benefits of Spring Cloud Stream. Let's suppose you have used 
 
 #### Consumer Group
 
-Event Hub provides similar support of lightweight consumer group as Apache Kafka, but with slight different logic. While Kafka 
-stores all committed offsets in the broker, you have to store offsets of event hub messages 
+Event Hub provides similar support of lightweight consumer group as Apache Kafka, but with slight different logic. While Kafka stores all committed offsets in the broker, you have to store offsets of event hub messages 
 being processed manually. Event Hub SDK provide the function to store such offsets inside Azure Storage Account.
 
 #### Partitioning Support
@@ -132,6 +134,7 @@ In a distributed publish-subscribe messaging system, there're three messaging se
 * **At least once**: If the consumer receives the message, then processes it. After processing finished, it sends acknowledgement to message broker. But if before sending acknowledgement, the consumer is down, then the message will be resent to guarantee at least once consuming since broke has no idea whether consumer received the message or not. In this case, consumer may process one message multiple times. This rely on `manual` checkpoint mode provided by event hub binder to do manual checkpoint after processing the message.
 * **At most once**: If the consumer receives the message, then sends acknowledgement to message broker immediately. Then it starts processing. But if the consumer is down during processing, then the message will not be resent again since broken think consumer already received the message. In this case, consumer processes one message at most once, but it may miss some messages due to processing failure. The is default `batch` checkpoint mode supported by event hub binder.
 * **Exactly once**: With at least once semantics, we can have a unique message id to deduplicate already processed message. Or we can have idempotent message processing. Learn more about [Exactly once].
+
 By exposing `Checkpointer` through custom message header, event hub binder could support different message consuming semantics.
 
 For more details, please refer [Spring Cloud Stream Event Hub binder doc].  Also you can follow [Sample](https://github.com/Microsoft/spring-cloud-azure/tree/release/1.0.0.M2/spring-cloud-azure-samples/spring-cloud-azure-eventhub-binder-sample) to try it.
