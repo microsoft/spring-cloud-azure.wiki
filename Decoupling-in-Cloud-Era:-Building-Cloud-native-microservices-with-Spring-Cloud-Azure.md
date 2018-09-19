@@ -1,6 +1,6 @@
 ## Introduction
 
-Spring is famous for dependency injection feature to help Java developer to build loose coupling system. Put simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud gain increasing popularity in recent year, combining the auto-scaling features provided by public cloud service and loose coupling with specific cloud vendor become another interesting challenge. Then, let's move forward to see what's cloud native.
+For the past decade, Spring is famous for its dependency injection feature to help Java developers to build loose coupled system. Put it simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud become increasingly popular in recent years, how to exploit the auto-scaling features provided by cloud environment and loose coupling with specific cloud vendor become another interesting challenge. That's where cloud native come into play. Let's move forward to see what's cloud native.
 
 ## Cloud native and microservice
 
@@ -19,14 +19,14 @@ The Cloud Native Computing Foundation, an organization that aims to create and d
 Let's try to summarize both definitions:
 > An approach that builds software applications as microservices and runs them on a containerized and dynamically orchestrated platform to utilize the advantages of the cloud computing model.”
 
-This is much more clear except for `utilize the advantages of the cloud computing model`. Put it in other words:
+This is much more clear except for `utilize the advantages of the cloud computing model`. Let's try to explain it in another way:
 
 > A cloud native application is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
 
 ### What exactly is "Microservice"
 Let's check Martin Fowler's definition of `microservice` first:
 
-> the microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
+> microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
 
 Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been applied in the IT development world for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is not hard to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native application development approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
 
