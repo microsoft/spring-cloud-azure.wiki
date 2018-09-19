@@ -31,7 +31,7 @@ Let's check Martin Fowler's definition of `microservice` first:
 But I love another simple one:
 > Microservices are small, focused and autonomous services that work together.
 
-`Small and focused` is the application of Single Responsibility. One service just need to do one thing well. `Autonomous` means that one service is a separate deployable entity.
+`Small and focused` is the application of Single Responsibility. One service just need to do one thing well. `Autonomous` means fault tolerance and each service evolves independently from each other (each is a separate deployable entity).
 
 Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been there for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is easy to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
 
