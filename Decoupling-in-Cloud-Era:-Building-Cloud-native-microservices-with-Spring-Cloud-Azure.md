@@ -11,15 +11,9 @@ Pivotal, the software company that offers the popular Spring framework and a clo
 > Cloud native is an approach to building and running applications that fully exploit the advantages of the cloud computing model.
 
 The Cloud Native Computing Foundation, an organization that aims to create and drive the adoption of the cloud-native programming paradigm, defines cloud-native as:
-> Cloud native computing uses an open source software stack to be:
-> 1. Containerized. Each part (applications, processes, etc) is packaged in its own container. This facilitates reproducibility, transparency, and resource isolation.
-> 2. Dynamically orchestrated. Containers are actively scheduled and managed to optimize resource utilization.
-> 3. Microservices-oriented. Applications are segmented into microservices. This significantly increases the overall agility and maintainability of applications.
+> Cloud native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Containers, service meshes, microservices, immutable infrastructure, and declarative APIs exemplify this approach.
 
-Let's try to summarize both definitions:
-> An approach that builds software applications as microservices and runs them on a containerized and dynamically orchestrated platform to utilize the advantages of the cloud computing model.
-
-This is much more clear except for `utilize the advantages of the cloud computing model`. Let's try to explain it in another way:
+So both agree that cloud native application should utilize the advantages of the cloud computing model. But another explanation will make this more clear:
 
 > A cloud native application is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
 
