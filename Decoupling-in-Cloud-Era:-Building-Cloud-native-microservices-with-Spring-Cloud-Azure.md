@@ -90,6 +90,18 @@ For more details, please refer [Spring Integration doc].
 
 However, Spring Integration is still at lower level and contains non-intuitive terminologies. The programming model isn't as easy to use as other Spring technologies. So Spring Cloud Stream was invented. It is based on standard message format and various adapters provided by Spring integration, works at a high level abstraction to produce, process and consume message in much easier way. It looks like unix pipe, you just need to worry about how to process message. Message will come and go as you expected. For more details, please refer [Spring Cloud Stream doc].
 
+### Distributed tracing via Spring Cloud Sleuth and Zipkin
+
+Today most microservice solutions have implemented centralized logging storage and search, but it is still hard to trace end-to-end transactions spanning across multiple services. Figuring out how a request travels through the app also means manually searching log keyword many times to understand. This is really time-consuming and error-prone especially when you may not have any insight into the implementation of the microservice you are calling. Actually, what we really need is correlation these related logs and aggregation of them in one place. 
+
+Spring Cloud Sleuth implements such correlation by introducing concepts of Span and Trace. The Span represents a basic unit of work, such as calling a service, identified by span ID. A set of spans form a tree-like structure called Trace. The trace ID will remain the same as one microservice calls the next. Both will be included in each log entry. Furthermore, it automatically instruments common communication channels:
+* Requests over Spring Cloud Stream Binder we discussed before
+* HTTP headers received at Spring MVC controllers
+* Requests made with `RestTemplate`
+* ...and most other types of requests and replies inside Spring-ecosystem
+
+With such raw data at hand, it's still not easy to understand things such as which microservice call consumes most time. Zipkin provides and beautiful UI to help us visualize and understand such information. You can have a Zipkin server ready for use with a simple annotation `@EnableZipkinServer`. For more details, please refer [Spring Cloud Sleuth doc] 
+
 ## Spring Cloud Azure
 Spring Cloud Azure follows best practices and common abstractions provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config Azure service specific properties. With this, users just need to understand Azure Service in high level to use it, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you only need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. 
 
@@ -164,6 +176,7 @@ This project is open source. You can contribute and submit issue [here](https://
 [Spring Resource with Azure Storage doc]: https://github.com/Microsoft/spring-cloud-azure/tree/release/1.0.0.M2/spring-cloud-azure-starters/spring-azure-starter-storage
 [Spring Cloud Stream Event Hub binder doc]: https://github.com/Microsoft/spring-cloud-azure/tree/release/1.0.0.M2/spring-cloud-azure-eventhub-stream-binder
 [Spring Cloud Stream doc]: https://docs.spring.io/spring-cloud-stream/docs/current/reference/htmlsingle/
+[Spring Cloud Sleuth doc]: http://cloud.spring.io/spring-cloud-sleuth/2.0.x/single/spring-cloud-sleuth.html
 [Spring Integration doc]: https://docs.spring.io/spring-integration/reference/htmlsingle/
 [Spring cloud Discovery doc]: https://cloud.spring.io/spring-cloud-commons/multi/multi__spring_cloud_commons_common_abstractions.html
 [Spring cloud Discovery Zookeeper]: http://cloud.spring.io/spring-cloud-zookeeper/single/spring-cloud-zookeeper.html
