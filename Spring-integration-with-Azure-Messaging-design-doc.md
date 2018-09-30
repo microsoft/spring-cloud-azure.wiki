@@ -117,18 +117,18 @@ public interface SubscribeByGroupOperation {
 ## Supported message service operation
 
 ### EventHubOperation
+
+Supports send and subscribe by group. 
 ```java
-public interface EventHubOperation extends SendOperation, SubscribeByGroupOperation {
-}
+public interface EventHubOperation extends SendOperation, SubscribeByGroupOperation {}
 ```
 ### ServiceBusTopicOperation
+Supports send and subscribe by group. But group is implemented by `Topic Subscription`.
 ```java
-public interface ServiceBusTopicOperation extends SendOperation, SubscribeByGroupOperation {
-}
+public interface ServiceBusTopicOperation extends SendOperation, SubscribeByGroupOperation {}
 ```
 ### ServiceBusQueueOperation
-
+Supports send and subscribe.
 ```java
-public interface ServiceBusQueueOperation extends SendOperation, SubscribeOperation {
-}
+public interface ServiceBusQueueOperation extends SendOperation, SubscribeOperation {}
 ```
