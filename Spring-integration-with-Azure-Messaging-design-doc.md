@@ -113,3 +113,22 @@ public interface SubscribeByGroupOperation {
     void setCheckpointMode(CheckpointMode checkpointMode);
 }
 ```
+
+## Supported message service operation
+
+### EventHubOperation
+```java
+public interface EventHubOperation extends SendOperation, SubscribeByGroupOperation {
+}
+```
+### ServiceBusTopicOperation
+```java
+public interface ServiceBusTopicOperation extends SendOperation, SubscribeByGroupOperation {
+}
+```
+### ServiceBusQueueOperation
+
+```java
+public interface ServiceBusQueueOperation extends SendOperation, SubscribeOperation {
+}
+```
