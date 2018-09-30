@@ -32,6 +32,29 @@ public interface SendOperation {
     }
 }
 ```
+### Checkpoint mode
+Checkpoint mode decides whether when to send ackownlegement to service to confirm the success or failure of message processing. 
+```java
+public enum CheckpointMode {
+
+    /**
+     * Checkpoint after each processed record.
+     * Makes sense only if {@link ListenerMode#RECORD} is used.
+     */
+    RECORD,
+
+    /**
+     * Checkpoint after each processed batch of records.
+     */
+    BATCH,
+
+    /**
+     * User decide when to checkpoint manually
+     */
+    MANUAL,
+}
+```
+
 ### SubscribeOperation
 Subscribe to a given destination. Then messages will be pushed to your consumer for processing.
 
