@@ -31,4 +31,34 @@ public interface SendOperation {
         return sendAsync(destination, message, null);
     }
 }
-```  
+```
+### SubscribeOperation
+Subscribe to a given destination. Then messages will be pushed to your consumer for processing.
+
+```java
+public interface SubscribeOperation {
+
+    /**
+     * Register a message consumer to a given destination.
+     *
+     * @return {@code true} if the consumer was subscribed or {@code false} if it
+     * was already subscribed.
+     */
+    boolean subscribe(String destination, Consumer<Message<?>> consumer, Class<?> messagePayloadType);
+
+    default boolean subscribe(String destination, Consumer<Message<?>> consumer) {
+        return this.subscribe(destination, consumer, byte[].class);
+    }
+
+    /**
+     * Un-register a message consumer.
+     *
+     * @return {@code true} if the consumer was un-registered, or {@code false}
+     * if was not registered.
+     */
+    boolean unsubscribe(String destination);
+
+    void setCheckpointMode(CheckpointMode checkpointMode);
+}
+``` 
+
