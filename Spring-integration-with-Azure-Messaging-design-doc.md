@@ -33,7 +33,7 @@ public interface SendOperation {
 }
 ```
 ### Checkpoint mode
-Checkpoint mode decides whether when to send ackownlegement to service to confirm the success or failure of message processing. 
+Decides whether when to send ackownlegement to service to confirm the success or failure of message processing. 
 ```java
 public enum CheckpointMode {
 
@@ -56,7 +56,7 @@ public enum CheckpointMode {
 ```
 
 ### SubscribeOperation
-Subscribe to a given destination. Then messages will be pushed to your consumer for processing.
+Subscribe to a given destination. Then messages will be pushed to your consumer for processing. The message contains payload of type you provided. You can only subscribe for one destination once. Multiple subscription of one destination makes no effect, only returning false.
 
 ```java
 public interface SubscribeOperation {
