@@ -11,4 +11,24 @@ Azure provides multiple messaging services but with various usage scenario and d
 ## Main concepts
 
 ### Message
-Concept defined by Spring Integration. A Message is a generic wrapper for any Java object combined with metadata used by the framework while handling that object. It consists of a payload and headers. The payload can be of any type and the headers hold commonly required information such as id, timestamp, correlation id, and return address. Headers are also used for passing values to and from connected transports. For example, when creating a Message from a received File, the file name may be stored in a header to be accessed by downstream components. Likewise, if a Message’s content is ultimately going to be sent by an outbound Mail adapter, the various properties (to, from, cc, subject, etc.) may be configured as Message header values by an upstream component. Developers can also store any arbitrary key-value pairs in the headers.  
+Concept defined by Spring Integration. A Message is a generic wrapper for any Java object combined with metadata used by the framework while handling that object. It consists of a payload and headers. The payload can be of any type and the headers hold commonly required information such as id, timestamp, correlation id, and return address. Headers are also used for passing values to and from connected transports. For example, when creating a Message from a received File, the file name may be stored in a header to be accessed by downstream components. Likewise, if a Message’s content is ultimately going to be sent by an outbound Mail adapter, the various properties (to, from, cc, subject, etc.) may be configured as Message header values by an upstream component. Developers can also store any arbitrary key-value pairs in the headers.
+
+### SendOperation
+Interface to support to send `Message` to a given destination in an asynchronous way.
+
+```java
+public interface SendOperation {
+
+    /**
+     * Send a {@link Message} to the given destination with a given partition supplier.
+     */
+    <T> CompletableFuture<Void> sendAsync(String destination, Message<T> message, PartitionSupplier partitionSupplier);
+
+    /**
+     * Send a {@link Message} to the given destination.
+     */
+    default <T> CompletableFuture<Void> sendAsync(String destination, Message<T> message) {
+        return sendAsync(destination, message, null);
+    }
+}
+```  
