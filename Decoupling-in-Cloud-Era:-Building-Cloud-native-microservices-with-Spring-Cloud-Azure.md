@@ -40,8 +40,8 @@ Key benefits as below:
 
 In order to implement microservice architecture easily, industry has identified some common patterns to help this. Some well-known patterns such as centralized configuration management, service discover, asynchronous message-driven and distributed tracing. Spring Cloud puts these microservice architecture patterns into practice and helps us follow the cloud native best practices. Besides this, Spring Cloud's unique value could be represented in several aspects:
 
-1. Define a common abstraction for frequently used patterns. This is another beautiful application of Spring's decoupling philosophy. Each pattern is not tightly coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
-2. Modular component. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
+1. **Define a common abstraction for frequently used patterns**. This is another beautiful application of Spring's decoupling philosophy. Each pattern is not tightly coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage of config without affecting other services. Discovery and Stream also followed this.
+2. **Modular component**. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then used this module as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
 
 Now let's look at how spring cloud module fit into microservice pattern.
 
@@ -49,33 +49,33 @@ Now let's look at how spring cloud module fit into microservice pattern.
 
 To meet the requirement of `Store config in environment` and micro-service architecture, we need to put all services' config in one centralized place. Besides this, the following features are also needed:
 
-1. Support multiple environment such as dev, test and prod. Then we can have one package built for all environment.
-2. Transparent config fetching. These centralized config should be fetched automatically without any user coding.
-3. Automatic property refresh when property changes. Service should be notified by such change and reload new property.
-4. Maintain change history and easily to revert to older version. This is a really useful feature to revert mistaken changes in production environment. 
+1. **Support multiple environment such as dev, test and prod**. Then we can have one package built for all environment.
+2. **Transparent config fetching.** These centralized config should be fetched automatically without any user coding.
+3. **Automatic property refresh when property changes**. Service should be notified by such change and reload new property.
+4. **Maintain change history and easily to revert to older version.** This is a really useful feature to revert mistaken changes in production environment. 
 
 Spring Cloud Config supports all these features by using two simple annotation. What you need is annotate @EnableConfigServer in config service and include starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
 
 ### Service Discovery via Spring Cloud Discovery 
 Service discovery is a key component of most distributed systems and service oriented architectures. The problem seems simple at first: How do clients determine the IP and port for a service that exist on multiple hosts? Things get more complicated as you start deploying more services and in cloud environment. 
 
-There are two sides to the problem of locating services. Service Registration and Service Discovery.
+There are two sides to the problem of locating services:
 
-* Service Registration - The process of a service registering its location in a central registry. It usually register its host and port and sometimes authentication credentials, protocols, versions numbers, and/or environment details.
-* Service Discovery - The process of a client application querying the central registry to learn of the location of services.
+* **Service Registration** - The process of a service registering its location in a central registry. It usually register its host and port and sometimes authentication credentials, protocols, versions numbers, and/or environment details.
+* **Service Discovery** - The process of a client application querying the central registry to learn of the location of services.
 
 How to choose service discovery solution should be considered in several aspects:
 
-* Monitoring - What happens when a registered service fails? Sometimes it is unregistered immediately, after a timeout, or by another process. Services are usually required to implement a heartbeating mechanism to ensure liveness and clients typically need to be able to handle failed services reliably.
-* Load Balancing - If multiple services are registered, how do all the clients balance the load across the services? If there is a master, can it be deteremined by a client correctly?
-* Integration Style - Does the registry only provide a few language bindings, for example, only Java? Does integrating require embedding registration and discovery code into your application or is a sidekick process an option?
-* Availability Concerns - Can you lose a node and still function? Can it be upgraded without incurring an outage? The registry will grow to be a central part of your architecture and could be a single point of failure.
+* **Monitoring** - What happens when a registered service fails? Sometimes it is unregistered immediately, after a timeout, or by another process. Services are usually required to implement a heartbeating mechanism to ensure liveness and clients typically need to be able to handle failed services reliably.
+* **Load Balancing** - If multiple services are registered, how do all the clients balance the load across the services? If there is a master, can it be deteremined by a client correctly?
+* **Integration Style** - Does the registry only provide a few language bindings, for example, only Java? Does integrating require embedding registration and discovery code into your application or is a sidekick process an option?
+* **Availability Concerns** - Can you lose a node and still function? Can it be upgraded without incurring an outage? The registry will grow to be a central part of your architecture and could be a single point of failure.
 
 Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it work.  Examples of discovery implementations include [Spring Cloud Discovery Eureka] and [Spring Cloud Discovery Zookeeper]. You should choose concrete implementation based on your user case. For more details, please refer [Spring cloud Discovery doc]. 
 
 ### Message-driven architecture via Spring Cloud Stream
 
-Nowadays, everything cloud be considered as a message. So various messaging middle-wares get birth with their own message formats and APIs. It's a disaster to make all these middle-wares communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert between their message format and standard message. Now you have grasped the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
+We have some many microserivces, then they must communicate with each other. Obviously, traditional synchronous way can't survive in complicated environment, so asynchronous message-drive is right way to go. Actually, every request cloud be considered as a message. So various messaging middle-wares get birth with their own message formats and APIs. It's a disaster to make all these middle-wares communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert between their message format and standard message. Now you have grasped the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
 1. Provide a simple model for implementing complex enterprise integration solutions.
 2. Facilitate asynchronous, message-driven behavior within a Spring-based application.
 3. Promote intuitive, incremental adoption for existing Spring users.
