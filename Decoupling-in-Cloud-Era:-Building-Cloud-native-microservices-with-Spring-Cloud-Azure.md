@@ -1,6 +1,6 @@
 ## Introduction
 
-For the past decade, Spring is famous for its dependency injection feature to help Java developers to build loose coupled system. Put it simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud become increasingly popular in recent years, how to exploit the auto-scaling features provided by cloud environment and loose coupling with specific cloud vendor become another interesting challenge. That's where cloud native come into play. Let's move forward to see what's cloud native.
+For the past decade, Spring is famous for its dependency injection feature to help Java developers to build loose coupled system. Put it simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud become increasingly popular in recent years, how to exploit the auto-scaling features provided by cloud environment and loose coupling with specific cloud vendor become an interesting challenge. That's where cloud native come into play. Let's move forward to see what's cloud native and microservice first.
 
 ## Cloud native and microservice
 
@@ -13,7 +13,7 @@ Pivotal, the software company that offers the popular Spring framework and a clo
 The Cloud Native Computing Foundation, an organization that aims to create and drive the adoption of the cloud-native programming paradigm, defines cloud-native as:
 > Cloud native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Containers, service meshes, microservices, immutable infrastructure, and declarative APIs exemplify this approach.
 
-So both agree that cloud native application should utilize the advantages of the cloud computing model. But another explanation will make this more clear:
+To summarize, cloud native application should utilize the advantages of the cloud computing model. And microsevice is one way to implement it. Maybe below explanation will make this more clear:
 
 > A cloud native application is specifically designed for a cloud computing environment as opposed to simply being migrated to the cloud.
 
