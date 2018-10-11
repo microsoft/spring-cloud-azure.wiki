@@ -169,6 +169,24 @@ public interface Resource extends InputStreamSource {
 ````
 For more details, please refer [Spring Resource with Azure Storage doc].  Also you can follow [Sample](https://github.com/Microsoft/spring-cloud-azure/tree/release/1.0.0.M2/spring-cloud-azure-samples/spring-cloud-azure-storage-sample) to try it.
 
+### Spring Cloud Azure Playground: One-click run microservice
+
+Although Spring Cloud have provided complete support for building microservices, but for new users who want to build a runnable microservices, it's still a challenging task. Steps including:
+
+* Setup module and dependencies for each microservice. Although Spring Initializr could help this, it's still huge effort since the number of microservice might be big.
+* Ensure the dependency and version among all services are compatible.
+* Configure properties for each service and some properties are related. This is error-prone when doing manually.
+* Common infrastructure services provides by Spring Cloud have their own annotation and config to make service run. It takes time to make all these correct.
+* Many users would run these services locally by docker. Manually writing dockerFile is time-consuming and need deep understanding of relationship of microservices.
+
+To solve the issues above, we build Spring Cloud Azure Playgroup to help users do this easily. The features supported as below:
+* Based on Spring Initializr, generate all services in one time.
+* Each microservice contains dependency, annotation, config and sample code. One command to run based on dockerFile.
+* User can customize service's name and port to avoid confliction with other services running locally. 
+* Options to push to GitHub or download. GitHub is easy to share with team members.
+
+You can try this on https://aka.ms/springcloud
+
 ### Spring Cloud Azure on Github
 This project is open source. You can contribute and submit issue [here](https://github.com/Microsoft/spring-cloud-azure). Please star if you like it.
 
