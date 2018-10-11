@@ -104,6 +104,8 @@ Spring Cloud Sleuth implements such correlation by introducing concepts of Span 
 
 With such raw data at hand, it's still not easy to understand things such as which microservice call consumes most time. Zipkin provides and beautiful UI to help us visualize and understand such information. You can have a Zipkin server ready for use with a simple annotation `@EnableZipkinServer`. For more details, please refer [Spring Cloud Sleuth doc] 
 
+![](https://zipkin.io/public/img/web-screenshot.png)
+
 ## Spring Cloud Azure
 Spring Cloud Azure follows best practices and common abstractions provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config Azure service specific properties. With this, users just need to understand Azure Service in high level to use it, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you only need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. 
 
