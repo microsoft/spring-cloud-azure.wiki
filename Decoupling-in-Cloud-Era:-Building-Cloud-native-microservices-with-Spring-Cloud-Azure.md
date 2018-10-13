@@ -1,11 +1,11 @@
 ## Introduction
 
-For the past decade, Spring is famous for its dependency injection feature to help Java developers to build loose coupled system. Put it simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud become increasingly popular in recent years, how to exploit the auto-scaling features provided by cloud environment and loose coupling with specific cloud vendor become an interesting challenge. That's where cloud native come into play. Let's move forward to see what's cloud native and microservice first.
+For the past decade, Spring is famous for its dependency injection feature which helps Java developers to build loosely coupled system. Put it simply, users just need to focus on abstraction provided by interface, then concrete instance of implementation will be ready for use. As cloud become increasingly popular in recent years, how to exploit the auto-scaling and infrastructure as code features provided by cloud environment and loose coupling with specific cloud vendor become an interesting challenge. That's where cloud native come into play. Let's move forward to see what's cloud native and microservice first.
 
 ## Cloud native and microservice
 
 ### What exactly is "Cloud Native"
-Even I have seen this term hundred times, it's still not an easy question. Cloud native is a lot more than just signing up with a cloud provider and using it to run your existing applications. It affects the design, implementation, deployment, and operation of your application. Let's look at two popular definitions first:
+Even I have seen this term many times, it's still not an easy question. Cloud native is a lot more than just signing up with a cloud provider and using it to run your existing applications. It affects the design, implementation, deployment, and operation of your application. Let's look at two popular definitions first:
 
 Pivotal, the software company that offers the popular Spring framework and a cloud platform, describes cloud native as:
 > Cloud native is an approach to building and running applications that fully exploit the advantages of the cloud computing model.
@@ -20,14 +20,14 @@ To summarize, cloud native application should utilize the advantages of the clou
 ### What exactly is "Microservice"
 Let's check Martin Fowler's definition of `microservice` first:
 
-> microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
+> Microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
 
 But I love another simple one:
 > Microservices are small, focused and autonomous services that work together.
 
-`Small and focused` is the application of Single Responsibility. One service just need to do one thing well. `Autonomous` means fault tolerance and each service evolves independently from each other (each is a separate deployable entity).
+`Small and focused` is the application of Single Responsibility. One service just need to do one thing well. `Autonomous` means fault tolerance and each service evolves and deploys independently from each other.
 
-Microservices are intrinsically linked to cloud-computing platforms, but the actual concept of microservices is nothing new. This approach has been there for many years, but now, through the popularity of cloud solutions, it has evolved to a higher level. It is easy to point out the reasons for this popularity. The use of a cloud offers you scalability, reliability, and low maintenance costs in comparison with on-premises solutions inside the organization. This has led to the rise of cloud-native approaches that are intended to give you the benefits from all of the advantages offered by cloud-like elastic scaling, immutable deployments, and disposable instances.  
+The concept of microservices is nothing new. But it hasn't been so popular due to hard implementation in traditional on-premise organization. Now cloud offers you scalability, reliability and low maintenance costs. So cloud-based microservice become more popular.
 
 Key benefits as below:
 1. **Resilience**. One component's failure shouldn't take down the whole system. This is usually achieved by defining clear service boundary.
