@@ -59,19 +59,19 @@ To meet the requirement of `Store config in environment` and micro-service archi
 Spring Cloud Config supports all these features by using two simple annotation. What you need is annotate @EnableConfigServer in config service and include starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
 
 ### Service Discovery via Spring Cloud Discovery 
-Service discovery is a key component of most distributed systems and service oriented architectures. The problem seems simple at first: How do clients determine the IP and port for a service that exist on multiple hosts? Things get more complicated as you start deploying more services and in cloud environment. 
+Service discovery plays an important role in most distributed systems and service oriented architectures. The problem seems simple at first: How do clients know the IP and port for a service that cloud exist on multiple hosts? Things get more complicated as you start deploying more services in versatile cloud environment. 
 
-There are two sides to the problem of locating services:
+In reality, this is usually done in two steps:
 
 * **Service Registration** - The process of a service registering its location in a central registry. It usually register its host and port and sometimes authentication credentials, protocols, versions numbers, and/or environment details.
 * **Service Discovery** - The process of a client application querying the central registry to learn of the location of services.
 
 How to choose service discovery solution should be considered in several aspects:
 
-* **Monitoring** - What happens when a registered service fails? Sometimes it is unregistered immediately, after a timeout, or by another process. Services are usually required to implement a heartbeating mechanism to ensure liveness and clients typically need to be able to handle failed services reliably.
-* **Load Balancing** - If multiple services are registered, how do all the clients balance the load across the services? If there is a master, can it be deteremined by a client correctly?
-* **Integration Style** - Does the registry only provide a few language bindings, for example, only Java? Does integrating require embedding registration and discovery code into your application or is a sidekick process an option?
-* **Availability Concerns** - Can you lose a node and still function? Can it be upgraded without incurring an outage? The registry will grow to be a central part of your architecture and could be a single point of failure.
+* **Fault Tolerance** - What happens when a registered service fails? Sometimes it is unregistered immediately in graceful shutdown, but most time we need a timeout mechanism. Services are continuously sending heartbeats to ensure liveness. Besides this, clients also need to be able to handle failed services by retry another one automatically.
+* **Load Balancing** - If multiple hosts are registered under a service, how do all we balance the load across the hosts? Will load balancing happen on registry side or client side? Can we provide our custom load balancing policy?
+* **Integration Style** - How complicated is integrating process? Only some new dependency added and configuration change? Or invasive discovery code? Sometimes a separate sidekick process is a good option when your language is unsupported. 
+* **Availability Concerns** - Is registry itself highly available? Can it be upgraded without any downtime? The registry should not be a single point of failure.
 
 Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it work.  Examples of discovery implementations include [Spring Cloud Discovery Eureka] and [Spring Cloud Discovery Zookeeper]. You should choose concrete implementation based on your user case. For more details, please refer [Spring cloud Discovery doc]. 
 
