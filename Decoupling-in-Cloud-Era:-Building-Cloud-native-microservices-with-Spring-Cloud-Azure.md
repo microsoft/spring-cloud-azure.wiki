@@ -77,7 +77,7 @@ Spring Cloud provides a common abstraction for both registration and discovery, 
 
 ### Message-driven architecture via Spring Cloud Stream
 
-We have some many microserivces, then they must communicate with each other. Obviously, traditional synchronous way can't survive in complicated environment, so asynchronous message-drive is right way to go. Actually, every request cloud be considered as a message. So various messaging middle-wares get birth with their own message formats and APIs. It's a disaster to make all these middle-wares communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert between their message format and standard message. Now you have grasped the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
+Suppose we have some microserivces, then they must communicate with each other. Obviously, traditional synchronous way can't survive in sophisticated distributed environment, so asynchronous message-driven is right way to go. Every request cloud be considered as a message. So various messaging middle-wares get birth with their own message formats and APIs. It's a disaster to make all these middle-wares communicate with each other. Actually, solving this problem is easy, just define a unified message interface, then each middle-ware provides adapter which knows how to convert between their message format and standard message. Now you have grasped the core design principle of Spring Integration. Spring Integration is motivated by the following goals:
 1. Provide a simple model for implementing complex enterprise integration solutions.
 2. Facilitate asynchronous, message-driven behavior within a Spring-based application.
 3. Promote intuitive, incremental adoption for existing Spring users.
@@ -90,11 +90,16 @@ And guided by the following principles:
 
 For more details, please refer [Spring Integration doc].
 
-However, Spring Integration is still at lower level and contains non-intuitive terminologies. The programming model isn't as easy to use as other Spring technologies. So Spring Cloud Stream was invented. It is based on standard message format and various adapters provided by Spring integration, works at a high level abstraction to produce, process and consume message in much easier way. It looks like unix pipe, you just need to worry about how to process message. Message will come and go as you expected. For more details, please refer [Spring Cloud Stream doc].
+However, Spring Integration is still at lower level and contains non-intuitive terminologies. The programming model isn't as easy to use as other Spring technologies. So Spring Cloud Stream was invented. It is based on standard message format and various adapters provided by Spring integration, works at a high level abstraction to produce, process and consume message in much easier way. It looks like unix pipeline, you just need to worry about how to process message. Message will come and go as you expected. Spring Cloud Stream offers high level features as below:
+1. **Consumer Group**. This is first introduced and popularized by Apache Kafka. It can support publish-subscribe and competing queue in one programming model. 
+2. **Partition**. Based on partition key provided by user, produced message with same partition key will be guaranteed in one physical segment. Consumer side also rely on this to handle partial processing independently.
+3. **Automatic content negotiation**. Automatic message type conversion based on which type of message users accept.     
+
+For more details, please refer [Spring Cloud Stream doc].
 
 ### Distributed tracing via Spring Cloud Sleuth and Zipkin
 
-Today most microservice solutions have implemented centralized logging storage and search, but it is still hard to trace end-to-end transactions spanning across multiple services. Figuring out how a request travels through the app also means manually searching log keyword many times to understand. This is really time-consuming and error-prone especially when you may not have any insight into the implementation of the microservice you are calling. Actually, what we really need is correlation these related logs and aggregation of them in one place. 
+Under microservice architecture, one external request might involve several internal service calls, and these services might spread over many machines. Although most solutions have implemented centralized logging storage and search, but it is still hard to trace end-to-end transactions spanning across multiple services. Figuring out how a request travels through the app also means manually searching log keyword many times to understand. This is really time-consuming and error-prone especially when you may not have deep understanding of microservice topology. Actually, what we really need is correlation these related logs and aggregation of them in one place. 
 
 Spring Cloud Sleuth implements such correlation by introducing concepts of Span and Trace. The Span represents a basic unit of work, such as calling a service, identified by span ID. A set of spans form a tree-like structure called Trace. The trace ID will remain the same as one microservice calls the next. Both will be included in each log entry. Furthermore, it automatically instruments common communication channels:
 * Requests over Spring Cloud Stream Binder we discussed before
@@ -107,7 +112,7 @@ With such raw data at hand, it's still not easy to understand things such as whi
 ![](https://zipkin.io/public/img/web-screenshot.png)
 
 ## Spring Cloud Azure
-Spring Cloud Azure follows best practices and common abstractions provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config Azure service specific properties. With this, users just need to understand Azure Service in high level to use it, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you only need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. 
+Spring Cloud provides great support for common patterns, but there is still gap for implementing microservices on specific cloud environment. So Spring Cloud Azure follows common abstractions provided by Spring Cloud, then take one step further to provide automatic resource provision and auto config Azure service specific properties. With this, users just need to understand Azure Service in high level to use it, without touching and suffering from low level details about config and SDK API. Take Azure Event Hub as a example, you only need to know this is message service with similar design as Kafka, then you can use Spring Cloud Stream Binder for Event hub to produce and consume from it. 
 
 The detailed design motivations are as below:
 
