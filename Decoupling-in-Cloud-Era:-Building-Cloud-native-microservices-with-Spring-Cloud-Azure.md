@@ -5,7 +5,7 @@ For the past decade, Spring is famous for its dependency injection feature which
 ## Cloud native and microservice
 
 ### What exactly is "Cloud Native"
-Even I have seen this term many times, it's still not an easy question. Cloud native is a lot more than just signing up with a cloud provider and using it to run your existing applications. It pushed you to rethink the design, implementation, deployment, and operation of your application. Let's look at two popular definitions first:
+Even I have seen this term many times, it's still not an easy question. Cloud native is a lot more than just signing up with a cloud provider and using it to run your existing applications. It pushes you to rethink the design, implementation, deployment, and operation of your application. Let's look at two popular definitions first:
 
 Pivotal, the software company that offers the popular Spring framework and a cloud platform, describes cloud native as:
 > Cloud native is an approach to building and running applications that fully exploit the advantages of the cloud computing model.
@@ -41,7 +41,7 @@ Key benefits as below:
 In order to implement microservice architecture easily, industry has identified some common patterns to help this. Some well-known patterns are centralized configuration management, service discover, asynchronous message-driven and distributed tracing. Spring Cloud provides these patterns as usable building blocks and helps us follow the cloud native best practices. Besides this, Spring Cloud's unique value could be represented in several aspects:
 
 1. **Define a common abstraction for frequently used patterns**. This is another beautiful application of Spring's decoupling philosophy. Each pattern is not tightly coupled with concrete implementation. Take config server as example, you have the freedom to change backend storage without affecting other services. Discovery and Stream also followed this.
-2. **Modular component**. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then use it as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure this piece is compatible with others.
+2. **Modular component**. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then use it as one microservice, other services have the freedom to use any other framework. It's like Lego-brick, you can only pick the pieces you like, and the only thing you need to make sure is that this piece is compatible with others.
 
 Now let's look at how spring cloud module fit into microservice pattern.
 
@@ -54,23 +54,23 @@ To meet the requirement of `Store config in environment` and micro-service archi
 1. **Support multiple environments such as dev, test and prod**. Then we can have one package built for all environments.
 2. **Transparent config fetching.** These centralized config should be fetched automatically without any user coding.
 3. **Automatic property refresh when property changes**. Service should be notified by such change and reload new property.
-4. **Maintain change history and easily to revert to older version.** This is a really useful feature to revert mistaken changes in production environment. 
+4. **Maintain change history and easily revert to older version.** This is a really useful feature to revert mistaken changes in production environment. 
 
-Spring Cloud Config supports all these features by using two simple annotation. What you need is annotate @EnableConfigServer in config service and include starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
+Spring Cloud Config supports all these features by using two simple annotation. What you need is annotating @EnableConfigServer in config service and including starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
 
 ### Service Discovery via Spring Cloud Discovery 
 Service discovery plays an important role in most distributed systems and service oriented architectures. The problem seems simple at first: How do clients know the IP and port for a service that cloud exist on multiple hosts? Things get more complicated as you start deploying more services in versatile cloud environment. 
 
 In reality, this is usually done in two steps:
 
-* **Service Registration** - The process of a service registering its location in a central registry. It usually register its host and port and sometimes authentication credentials, protocols, versions numbers, and/or environment details.
-* **Service Discovery** - The process of a client application querying the central registry to learn of the location of services.
+* **Service Registration** - The process of a service registering its location in a central registry. It usually registers its host and port and sometimes authentication credentials, protocols, versions and environment details.
+* **Service Discovery** - The process of a client application querying the central registry to learn the location of services.
 
 How to choose service discovery solution should be considered in several aspects:
 
-* **Fault Tolerance** - What happens when a registered service fails? Sometimes it is unregistered immediately in graceful shutdown, but most time we need a timeout mechanism. Services are continuously sending heartbeats to ensure liveness. Besides this, clients also need to be able to handle failed services by retry another one automatically.
+* **Fault Tolerance** - What happens when a registered service fails? Sometimes it is unregistered immediately in graceful shutdown, but most time we need a timeout mechanism. Services are continuously sending heartbeats to ensure liveness. Besides this, clients also need to be able to handle failed services by retrying another one automatically.
 * **Load Balancing** - If multiple hosts are registered under a service, how do all we balance the load across the hosts? Will load balancing happen on registry side or client side? Can we provide our custom load balancing policy?
-* **Integration Style** - How complicated is integrating process? Only some new dependency added and configuration change? Or invasive discovery code? Sometimes a separate sidekick process is a good option when your language is unsupported. 
+* **Integration Effort** - How complicated is integrating process? Only some new dependency and/or configuration change? Or invasive discovery code? Sometimes a separate sidekick process is a good option when your language is unsupported. 
 * **Availability Concerns** - Is registry itself highly available? Can it be upgraded without any downtime? The registry should not be a single point of failure.
 
 Spring Cloud provides a common abstraction for both registration and discovery, which means you just need to use @EnableDiscoveryClient to make it work.  Examples of discovery implementations include [Spring Cloud Discovery Eureka] and [Spring Cloud Discovery Zookeeper]. You should choose concrete implementation based on your user case. For more details, please refer [Spring cloud Discovery doc]. 
@@ -91,7 +91,7 @@ And guided by the following principles:
 
 For more details, please refer [Spring Integration doc].
 
-However, Spring Integration is still at lower level and contains non-intuitive confusing terminologies. The programming model isn't as easy to use as other Spring technologies. So Spring Cloud Stream was invented. It is based on standard message format and various adapters provided by Spring integration, works at a high level binder abstraction to produce, process and consume message in a much easier way. It looks like unix pipeline, you just need to worry about how to process message. Message will come and go as you expected. Spring Cloud Stream offers high level features as below:
+However, Spring Integration is still at lower level and contains non-intuitive confusing terminologies. The programming model isn't as easy to use as other Spring technologies. So Spring Cloud Stream was invented. It is based on standard message format and various adapters provided by Spring integration, working at a high level binder abstraction to produce, process and consume message in a much easier way. It looks like unix pipeline, you just need to worry about how to process message. Message will come and go as you expected. Spring Cloud Stream offers high level features as below:
 
 1. **Consumer Group**. This is first introduced and popularized by Apache Kafka. It can support publish-subscribe and competing queue in one programming model. 
 2. **Partition**. Based on partition key provided by user, produced message with same partition key will be guaranteed in one physical segment. This is critical in stateful processing, since related data need to be processed together for either performance or consistency reasons.
@@ -126,13 +126,13 @@ The design motivations are as below:
 
 ### Auto config and resource provision with Azure Resource Manager
 
-One of things developers hate doing is configuration. Before configuring each property, developers need to go through the documentation and fully understand each property's meaning, then carefully copy each property from some place and paste into application's property file. However, it's not done yet, they also need to properly comment each property to make other developers to know which one to change in which scenario and avoid mistaken changes. That's the pain point we need to solve, so we have auto config based on Spring boot. If you want to use event hub, you don't need to understand what's connection string, you just fill event hub namespace(like Kafka cluster name) and event hub name(like Kafka topic name), other things will be auto configured. Of course, you have the ability to provide your customized config to override default ones.   
+One of things developers hate doing is configuration. Before configuring each property, developers need to go through the documentation and fully understand each property's meaning, then carefully copy each property from some place and paste into application's property file. However, it's not done yet, they also need to properly comment each property to make other developers to know which one to change in which scenario and avoid mistaken changes. That's the pain point we want to solve, so we have auto config based on Spring boot. If you want to use event hub, you don't need to understand what's connection string, you just fill event hub namespace(like Kafka cluster name) and event hub name(like Kafka topic name), other things will be auto configured. Of course, you have the ability to provide your customized config to override default ones.   
 
 One great benefit of cloud is programmable API to create and query resource you own. This is the key to automation. Based on Azure resource manager, Spring Cloud Azure provides automatic resource provision. The resource has a broader range than you expect, one example is consumer group of event hub. When you have a new service acting as another new consumer group, you really don't want to create this consumer group manually.
 
 ### Spring Cloud Stream Binder with Event Hub
 
-We have talked the benefits of Spring Cloud Stream. Let's suppose you have used this project, but you want to migrate into Azure. You might have already used Kafka or RabbitMQ binder, but it seems that Azure doesn't provide such managed Kafka or RabbitMQ offering. Then how could you migrate with little change effort? Actually, you don't care which message middle-ware you're using, you just want to have one thing provides similar function and performance requirement. So you can just change the dependency from kafka binder into event hub binder without any code change to smooth cloud migration. If you want to take full advantage of event hub binder in the future, you need to know the following features:
+We have talked the benefits of Spring Cloud Stream. Let's suppose you have used this project, but you want to migrate into Azure. You might have already used Kafka or RabbitMQ binder, but it seems that Azure doesn't provide such managed Kafka or RabbitMQ offering. Then how could you migrate with little change effort? Actually, you don't care which message middle-ware you're using, you just want to have one thing providing similar function and performance requirement. So you can just change the dependency from kafka binder into event hub binder without any code change to smooth cloud migration. If you want to take full advantage of event hub binder in the future, you need to know the following features:
 
 #### Consumer Group
 
@@ -150,7 +150,7 @@ from most heavy-loaded consumer to achieve workload balancing.
 
 In a distributed publish-subscribe messaging system, there're three messaging semantics: at-least-once, at-most-once and exactly-once. For now, we only consider consumer side:
 
-* **At least once**: The consumer receives and processes the message. It doesn't send acknowledge to the broker until is finished message processing successfully. If for some reason the processing isn't finished e.g. the consumer node is down, the same message will be reprocessed (as the next available event in the partition) so this ensures `at least once` consumption. In this case, consumer may process the same message more than once (until it is successfully processed). `manual` checkpoint mode provides the capability to do manual checkpoint after processing the message.
+* **At least once**: The consumer receives and processes the message. It doesn't send acknowledge to the broker until having finished message processing successfully. If for some reason the processing isn't finished e.g. the consumer node is down, the same message will be reprocessed (as the next available event in the partition) so this ensures `at least once` consumption. In this case, consumer may process the same message more than once (until it is successfully processed). `manual` checkpoint mode provides the capability to do manual checkpoint after processing the message.
 * **At most once**: In this mode, the consumer receives the message and sends acknowledgement to message broker immediately. Then it starts processing. But if the consumer is down during processing, the message will not be reprocessed again since broker thinks the consumer has already received the message. In this case, consumer processes one message at most once, but it may miss some messages due to processing failure. The is default `batch` checkpoint mode supported by event hub binder.
 * **Exactly once**: With at least once semantics, we can have a unique message id to deduplicate already processed message. Or we can have idempotent message processing. Learn more about [Exactly once].
 
