@@ -56,7 +56,7 @@ To meet the requirement of `Store config in environment` and microservice archit
 3. **Automatic property refresh when property changes**. Service should be notified by such change and reload new property.
 4. **Maintain change history and easily revert to older version.** This is a really useful feature to revert mistaken changes in production environment. 
 
-Spring Cloud Config supports all these features by using two simple annotation. What you need is annotating @EnableConfigServer in config service and including starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
+Spring Cloud Config supports all these features by using one simple annotation. What you need is annotating @EnableConfigServer in config service and including starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
 
 ### Service Discovery via Spring Cloud Discovery 
 Service discovery plays an important role in most distributed systems and service oriented architectures. The problem seems simple at first: How do clients know the IP and port for a service that cloud exist on multiple hosts? Things get more complicated as you start deploying more services in versatile cloud environment. 
