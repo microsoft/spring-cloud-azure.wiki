@@ -34,7 +34,7 @@ Key benefits as below:
 2. **Scaling**. You don't need to scale everything together when only one part is constrained in performance.
 3. **Ease of deployment**. Making a change to a single service can speed the release cycle and smooth the troubleshooting process.
 4. **Composablility**. Since each service focuses on one thing, it's easy to reuse them like unix pipeline.
-5. **Optimizing for replaceablity**. One small individual service is easier to replaced with a better implementation or technology.
+5. **Optimizing for replaceablity**. One small individual service is easier to be replaced with a better implementation or technology.
 
 ## Spring Cloud
 
