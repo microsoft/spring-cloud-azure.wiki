@@ -47,7 +47,7 @@ Now let's look at how Spring Cloud modules fit into microservice pattern.
 
 ![](https://spring.io/img/homepage/diagram-distributed-systems.svg)
 
-### Centralized config management via Spring Cloud Config 
+### Centralized configuration management via Spring Cloud Config 
 
 To meet the requirement of `Store config in environment` and microservice architecture, we need to put all services' config in one centralized place. To fulfill this, the following features are needed:
 
