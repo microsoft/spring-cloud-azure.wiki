@@ -25,7 +25,7 @@ Let's check Martin Fowler's definition of `microservice` first:
 But I love another simple one:
 > Microservices are small, focused and autonomous services that work together.
 
-`Small and focused` means Single Responsibility. One service just need to do one thing well. `Autonomous` means fault tolerance and each service evolves and deploys independently from each other.
+`Small and focused` means Single Responsibility. One service just needs to do one thing well. `Autonomous` means fault tolerance and each service evolves and deploys independently from each other.
 
 The concept of microservices is nothing new. But it hasn't been so popular due to hard implementation in traditional on-premise organization. Now cloud-based microservice taking full advantages of scalability, reliability and low maintenance costs provided by cloud become more popular.
 
