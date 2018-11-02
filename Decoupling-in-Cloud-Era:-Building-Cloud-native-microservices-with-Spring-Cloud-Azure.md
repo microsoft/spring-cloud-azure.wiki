@@ -49,7 +49,7 @@ Now let's look at how spring cloud module fit into microservice pattern.
 
 ### Centralized config management via Spring Cloud Config 
 
-To meet the requirement of `Store config in environment` and micro-service architecture, we need to put all services' config in one centralized place. To fulfill this, the following features are needed:
+To meet the requirement of `Store config in environment` and microservice architecture, we need to put all services' config in one centralized place. To fulfill this, the following features are needed:
 
 1. **Support multiple environments such as dev, test and prod**. Then we can have one package built for all environments.
 2. **Transparent config fetching.** These centralized config should be fetched automatically without any user coding.
