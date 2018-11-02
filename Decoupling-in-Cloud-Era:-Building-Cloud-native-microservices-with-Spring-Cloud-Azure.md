@@ -49,14 +49,14 @@ Now let's look at how Spring Cloud modules fit into microservice pattern.
 
 ### Centralized configuration management via Spring Cloud Config 
 
-To meet the requirement of `Store config in environment` and microservice architecture, we need to put all services' config in one centralized place. To fulfill this, the following features are needed:
+To meet the requirement of `Store config in environment` and microservice architecture, we need to put all services' config in one centralized place. To achieve this, the following features are needed:
 
 1. **Support multiple environments such as dev, test and prod**. Then we can have one package built for all environments.
 2. **Transparent config fetching.** These centralized config should be fetched automatically without any user coding.
 3. **Automatic property refresh when property changes**. Service should be notified by such change and reload new property.
 4. **Maintain change history and easily revert to older version.** This is a really useful feature to revert mistaken changes in production environment. 
 
-Spring Cloud Config supports all these features by using one simple annotation. What you need is annotating @EnableConfigServer in config service and including starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
+Spring Cloud Config supports all these features by using one simple annotations. What you need is annotating @EnableConfigServer in config service and including starter in other services to enable client. For more details, please refer [Spring Cloud Config doc]. 
 
 ### Service Discovery via Spring Cloud Discovery 
 Service discovery plays an important role in most distributed systems and service oriented architectures. The problem seems simple at first: How do clients know the IP and port for a service that cloud exist on multiple hosts? Things get more complicated as you start deploying more services in versatile cloud environment. 
