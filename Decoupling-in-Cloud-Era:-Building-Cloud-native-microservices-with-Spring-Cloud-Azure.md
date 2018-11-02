@@ -43,7 +43,7 @@ In order to implement microservice architecture easily, industry has identified 
 1. **Define a common abstraction for frequently used patterns**. This is another beautiful application of Spring's decoupling philosophy. Each pattern is not tightly coupled with concrete implementation. Take configuration server as example, you have the freedom to change backend storage without affecting other services. Spring Cloud Discovery and Spring Cloud Stream also followed this philosophy.
 2. **Modular component**. Many people think Spring Cloud as a fully-packaged solution at their first impression. Actually, it's not a all-or-nothing solution. You can only choose one module, then use it as one microservice, other services can use any other framework. It's like Lego-brick, you can pick the pieces you like, and the only thing you need to make sure is that this piece is compatible with others.
 
-Now let's look at how spring cloud module fit into microservice pattern.
+Now let's look at how Spring Cloud modules fit into microservice pattern.
 
 ![](https://spring.io/img/homepage/diagram-distributed-systems.svg)
 
