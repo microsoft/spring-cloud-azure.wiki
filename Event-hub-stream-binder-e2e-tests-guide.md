@@ -5,41 +5,44 @@
 ```java
     @PostMapping("/messages")
     public String postMessage(@RequestParam String message) {
-        IntStream.range(0, 6).forEach(i -> this.source.output().send(new GenericMessage<>(message + i)));
+        IntStream.range(0, 6).forEach(i -> {
+            Map<String, Object> headers = new HashMap<>();
+            headers.put("index", i);
+            this.source.output().send(new GenericMessage<>(message + i, headers));
+        });
         return message;
     }
 ```
 3. Enable debug level log in application.properties `logging.level.com.microsoft.azure.spring=DEBUG` 
 4. Run the sample.
-5. Post message to produce
-6. You should see logs like below:
-
 ```
 EventHubTemplate startPosition becomes: LATEST
 EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=MANUAL, checkpointCount=0)
 DefaultMessageHandler sync becomes: false
 ```
+5. Post message to produce
+6. You should see logs like below:
 
-`index` header should be out of order
+`index` header and message should be out of order since this is async mode.
 ```
 GenericMessage [payload=byte[6], headers={index=4, id=96589f7d-45d8-3083-e18b-7f118145db3d, contentType=application/json, timestamp=1542943635113}] sent successfully in async mode
 ```
 
 ```
 New message received: 'hello3'
-Message 'hello5' successfully checkpointed
+Message 'hello3' successfully checkpointed
 ```
 
 ## Consume in `RECORD` checkpoint mode
 
 1. Change checkpoint-mode into `RECORD`. Remove `checkpointer` parameter
 2. Run sample
-3. Post message to produce
-4. You should see each message checkpointed once like below:
-
 ```
 EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=RECORD, checkpointCount=0)
 ```
+
+3. Post message to produce
+4. You should see each message checkpointed once like below:
 
 ```
 Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, enqueuedTime=2018-11-23T03:36:21.058Z} on partition 0 in RECORD mode
@@ -49,12 +52,12 @@ Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, 
 
 1. Change `checkpoint-mode` into `BATCH`. Remove `checkpointer` parameter
 2. Run sample
-3. Post message to produce
-4. You should see each message checkpointed once like below:
 
 ```
 EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=BATCH, checkpointCount=0)
 ```
+3. Post message to produce
+4. You should see each batch message checkpointed once like below. Currently, each batch only contains one message, will confirm with event hub how this batch works:
 
 ```
 Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, enqueuedTime=2018-11-23T03:36:21.058Z} on partition 0 in BATCH mode
@@ -62,22 +65,25 @@ Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, 
 
 ## Produce in `sync` mode
 
-1. change `spring.cloud.stream.eventhub.bindings.out.producer.sync` into `true`
+1. change `spring.cloud.stream.eventhub.bindings.output.producer.sync` into `true`
 2. Run sample
-3. You should see messages are sent one by one with increasing header `index`.
-
 ```
 DefaultMessageHandler sync becomes: true
 Started DefaultMessageHandler with properties: {sendTimeout=ValueExpression [value=10000], destination=eventhub2, sync=true}
 ```
-
+3. Post message to produce
+4. You should see messages are sent one by one with increasing header `index`.
+```
+GenericMessage [payload=byte[6], headers={index=0, id=96589f7d-45d8-3083-e18b-7f118145db3d, contentType=application/json, timestamp=1542943635113}] sent successfully in async mode
+```
 ## Consume in `earliest` startPosition
 
 1. change `group` into new group and `checkpoint-storage-account` into new account
 2. change `spring.cloud.stream.eventhub.bindings.input.consumer.start-position` into `earliest`
-2. Run sample
-3. You should receive all messages sent before.
+3. Run sample
+4. You should receive all messages sent before.
+```
+EventHubTemplate startPosition becomes: EARLIEST
+```
 
-```
-GenericMessage [payload=byte[6], headers={index=0, id=96589f7d-45d8-3083-e18b-7f118145db3d, contentType=application/json, timestamp=1542943635113}] sent successfully in async mode
-```
+
