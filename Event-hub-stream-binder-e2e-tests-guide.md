@@ -60,12 +60,6 @@ EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=BATC
 Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, enqueuedTime=2018-11-23T03:36:21.058Z} on partition 0 in BATCH mode
 ```
 
-## Consume in `earliest` startPosition
-
-1. change `group` into `cg2`
-2. Run sample
-3. You should receive all messages sent before.
-
 ## Produce in `sync` mode
 
 1. change `spring.cloud.stream.eventhub.bindings.out.producer.sync` into `true`
@@ -76,6 +70,13 @@ Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, 
 DefaultMessageHandler sync becomes: true
 Started DefaultMessageHandler with properties: {sendTimeout=ValueExpression [value=10000], destination=eventhub2, sync=true}
 ```
+
+## Consume in `earliest` startPosition
+
+1. change `group` into new group and `checkpoint-storage-account` into new account
+2. change `spring.cloud.stream.eventhub.bindings.input.consumer.start-position` into `earliest`
+2. Run sample
+3. You should receive all messages sent before.
 
 ```
 GenericMessage [payload=byte[6], headers={index=0, id=96589f7d-45d8-3083-e18b-7f118145db3d, contentType=application/json, timestamp=1542943635113}] sent successfully in async mode
