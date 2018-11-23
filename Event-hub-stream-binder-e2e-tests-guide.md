@@ -9,26 +9,55 @@
         return message;
     }
 ```
-3. Run the sample.
-4. Post message to produce
-5. You should see logs like below:
+3. Enable debug level log in application.properties `logging.level.com.microsoft.azure.spring=DEBUG` 
+4. Run the sample.
+5. Post message to produce
+6. You should see logs like below:
+
+```
+EventHubTemplate startPosition becomes: LATEST
+EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=MANUAL, checkpointCount=0)
+DefaultMessageHandler sync becomes: false
+```
+
+`index` header should be out of order
+```
+GenericMessage [payload=byte[6], headers={index=4, id=96589f7d-45d8-3083-e18b-7f118145db3d, contentType=application/json, timestamp=1542943635113}] sent successfully in async mode
+```
+
+```
+New message received: 'hello3'
+Message 'hello5' successfully checkpointed
+```
 
 ## Consume in `RECORD` checkpoint mode
 
-1. Change checkpoint-mode into `RECORD`. 
+1. Change checkpoint-mode into `RECORD`. Remove `checkpointer` parameter
 2. Run sample
 3. Post message to produce
-4. You should see log like below
+4. You should see each message checkpointed once like below:
+
 ```
+EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=RECORD, checkpointCount=0)
+```
+
+```
+Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, enqueuedTime=2018-11-23T03:36:21.058Z} on partition 0 in RECORD mode
 ```
 
 ## Consume in `BATCH` checkpoint mode
 
-1. Change `checkpoint-mode` into `BATCH`. 
+1. Change `checkpoint-mode` into `BATCH`. Remove `checkpointer` parameter
 2. Run sample
 3. Post message to produce
-4. You should see log like below
+4. You should see each message checkpointed once like below:
+
 ```
+EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=BATCH, checkpointCount=0)
+```
+
+```
+Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, enqueuedTime=2018-11-23T03:36:21.058Z} on partition 0 in BATCH mode
 ```
 
 ## Consume in `earliest` startPosition
@@ -41,4 +70,13 @@
 
 1. change `spring.cloud.stream.eventhub.bindings.out.producer.sync` into `true`
 2. Run sample
-3. You should see messages are sent one by one.
+3. You should see messages are sent one by one with increasing header `index`.
+
+```
+DefaultMessageHandler sync becomes: true
+Started DefaultMessageHandler with properties: {sendTimeout=ValueExpression [value=10000], destination=eventhub2, sync=true}
+```
+
+```
+GenericMessage [payload=byte[6], headers={index=0, id=96589f7d-45d8-3083-e18b-7f118145db3d, contentType=application/json, timestamp=1542943635113}] sent successfully in async mode
+```
