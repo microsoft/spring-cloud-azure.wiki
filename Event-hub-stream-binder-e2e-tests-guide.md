@@ -63,6 +63,22 @@ EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=BATC
 Consumer group 'cg1' checkpointed {body=hello1, offset=3592, sequenceNumber=38, enqueuedTime=2018-11-23T03:36:21.058Z} on partition 0 in BATCH mode
 ```
 
+## Consume in `PARTITION_COUNT` checkpoint mode
+
+1. Change `checkpoint-mode` into `PARTITION_COUNT`. Change `spring.cloud.stream.eventhub.bindings.input.consumer.checkpoint-count=3`
+2. Run sample
+
+```
+EventHubTemplate checkpoint config becomes: CheckpointConfig(checkpointMode=PARTITION_COUNT, checkpointCount=3)
+```
+3. Post message to produce. You might need to post multiples times when event hub has many partitions
+4. You should see that two continuous checkpoints on the same partition have the `sequenceNumber` difference as checkpoint count:
+
+```
+Consumer group 'cg3' checkpointed {body=hello2, offset=66304, sequenceNumber=1182, enqueuedTime=2018-12-07T06:17:01.102Z} on partition 3 in PARTITION_COUNT mode
+Consumer group 'cg3' checkpointed {body=hello0, offset=66592, sequenceNumber=1185, enqueuedTime=2018-12-07T06:17:37.515Z} on partition 3 in PARTITION_COUNT mode
+```
+
 ## Produce in `sync` mode
 
 1. change `spring.cloud.stream.eventhub.bindings.output.producer.sync` into `true`
