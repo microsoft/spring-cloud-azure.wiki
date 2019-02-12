@@ -23,4 +23,3 @@
    * **One for each**. Each namespace has its own table. Need some cooperation mechanism when do db schema change or whole statistics such billing.
 2. Real deletion vs safe deletion vs lazy deletion.
 3. Table join vs duplicate some column.
-
