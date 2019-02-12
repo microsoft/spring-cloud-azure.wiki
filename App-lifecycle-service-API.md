@@ -9,10 +9,6 @@ Apps are top-level objects that link together and contain configuration informat
 | -- | -- | -- | -- 
 | Get an app | GET | /apps/{name} | |
 | Get env variables of an app | GET | /apps/{name}/env | |
-| Get current deployment of an app | GET | /apps/{name}/current_deploy | |
-| Get all deployment of an app | GET | /apps/{name}/deploys | |
-| Roll back deployment to previous version | POST | /apps/{name}/deploys/roll_back | Roll back only change the deployment, not including env variables, service bindings and current build |
-| Roll back deployment into a specific version | POST | /apps/{name}/deploys/{deployID} | |
   
 #### Properties
 | Name | Type | Description |
