@@ -9,9 +9,6 @@ Apps are top-level objects that link together and contain configuration informat
 | -- | -- | -- | -- 
 | Get an app | GET | /apps/{name} | |
 | Get env variables of an app | GET | /apps/{name}/env | |
-| Get current build of an app | GET | /apps/{name}/current_build | |
-| Get all builds of an app | GET | /apps/{name}/builds | |
-| Update current build of an app | PUT | /apps/{name}/current_build/{buildId} | |
 | Get current deployment of an app | GET | /apps/{name}/current_deploy | |
 | Get all deployment of an app | GET | /apps/{name}/deploys | |
 | Roll back deployment to previous version | POST | /apps/{name}/deploys/roll_back | Roll back only change the deployment, not including env variables, service bindings and current build |
@@ -26,3 +23,29 @@ Apps are top-level objects that link together and contain configuration informat
 | Current_build | Build | FK |
 | Current_deploy | Deployment | FK |
 
+### Build
+
+#### Operations
+
+| Operation | Method | URL | Description |
+| -- | -- | -- | -- 
+| Get current build of an app | GET | /apps/{name}/current_build | |
+| Trigger current build of an app | POST | /apps/{name}/current_build | Useful when build failed |
+| Get all builds of an app | GET | /apps/{name}/builds | |
+| Update current build of an app | PUT | /apps/{name}/current_build/{buildId} | |
+| Get a build | GET | /builds/{id} | |
+| Create a build | POST | /builds/ | |
+| Update a build | PUT | /builds/{id} | |
+| Delete a build | DELETE | /builds/{id} | |
+
+#### Property
+| Name | Type | Description |
+| -- | -- | --- |
+| Id | int | PK. Build id |
+| source | string | Jar file path or git repo |
+| dockerImage | string | docker image |
+| Registry_credentials | String | | 
+| State | Enum | `Building`, `Failed`, `Success` |
+| Message | string | Error message when build failed | 
+| Created_at | datetime | The time with zone when the object was created.
+| Updated_at | datetime | The time with zone when the object was last updated.
