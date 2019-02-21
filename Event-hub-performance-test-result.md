@@ -1,58 +1,92 @@
-```
-9 records sent, 1.7 records/sec (0.00 MB/sec), 581.1 ms avg latency, 3002.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 286.0 ms avg latency, 435.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 279.7 ms avg latency, 328.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 274.8 ms avg latency, 285.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 278.3 ms avg latency, 310.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 282.2 ms avg latency, 326.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.4 ms avg latency, 314.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.6 ms avg latency, 296.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 276.2 ms avg latency, 306.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 277.3 ms avg latency, 307.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 278.3 ms avg latency, 330.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.1 ms avg latency, 301.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 283.1 ms avg latency, 441.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 274.0 ms avg latency, 290.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 277.9 ms avg latency, 308.0 max latency.
-17 records sent, 3.4 records/sec (0.00 MB/sec), 297.8 ms avg latency, 444.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.4 ms avg latency, 297.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 280.2 ms avg latency, 322.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 288.7 ms avg latency, 456.0 max latency.
-11 records sent, 2.1 records/sec (0.00 MB/sec), 472.1 ms avg latency, 1032.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 276.6 ms avg latency, 308.0 max latency.
-18 records sent, 3.2 records/sec (0.00 MB/sec), 315.8 ms avg latency, 703.0 max latency.
-16 records sent, 3.1 records/sec (0.00 MB/sec), 323.6 ms avg latency, 974.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 277.4 ms avg latency, 321.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 274.9 ms avg latency, 297.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 286.4 ms avg latency, 483.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 278.8 ms avg latency, 332.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 276.1 ms avg latency, 295.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 277.2 ms avg latency, 313.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.8 ms avg latency, 314.0 max latency.
-19 records sent, 3.7 records/sec (0.00 MB/sec), 273.7 ms avg latency, 298.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 276.5 ms avg latency, 308.0 max latency.
-18 records sent, 3.4 records/sec (0.00 MB/sec), 292.1 ms avg latency, 400.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 276.1 ms avg latency, 304.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 274.6 ms avg latency, 294.0 max latency.
-19 records sent, 3.7 records/sec (0.00 MB/sec), 273.8 ms avg latency, 284.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 276.5 ms avg latency, 304.0 max latency.
-19 records sent, 3.7 records/sec (0.00 MB/sec), 273.3 ms avg latency, 280.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 278.1 ms avg latency, 304.0 max latency.
-17 records sent, 3.4 records/sec (0.00 MB/sec), 296.0 ms avg latency, 431.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 274.2 ms avg latency, 292.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 279.8 ms avg latency, 349.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.3 ms avg latency, 303.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.2 ms avg latency, 287.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.4 ms avg latency, 291.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 283.3 ms avg latency, 376.0 max latency.
-19 records sent, 3.7 records/sec (0.00 MB/sec), 273.2 ms avg latency, 281.0 max latency.
-19 records sent, 3.7 records/sec (0.00 MB/sec), 272.9 ms avg latency, 288.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 277.7 ms avg latency, 324.0 max latency.
-18 records sent, 3.5 records/sec (0.00 MB/sec), 287.7 ms avg latency, 358.0 max latency.
-19 records sent, 3.6 records/sec (0.00 MB/sec), 275.3 ms avg latency, 297.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 280.6 ms avg latency, 386.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 278.6 ms avg latency, 333.0 max latency.
-18 records sent, 3.6 records/sec (0.00 MB/sec), 278.6 ms avg latency, 310.0 max latency.
+"C:\Program Files\Java\jdk1.8.0_144\bin\java.exe" -XX:TieredStopAtLevel=1 -noverify -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=60111 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Djava.rmi.server.hostname=localhost -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2018.1.3\lib\idea_rt.jar=60112:C:\Program Files\JetBrains\IntelliJ IDEA 2018.1.3\bin" -Dfile.encoding=UTF-8 -classpath "C:\Program Files\Java\jdk1.8.0_144\jre\lib\charsets.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\deploy.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\access-bridge-64.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\cldrdata.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\dnsns.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\jaccess.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\jfxrt.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\localedata.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\nashorn.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\sunec.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\sunjce_provider.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\sunmscapi.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\sunpkcs11.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\ext\zipfs.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\javaws.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\jce.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\jfr.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\jfxswt.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\jsse.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\management-agent.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\plugin.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\resources.jar;C:\Program Files\Java\jdk1.8.0_144\jre\lib\rt.jar;E:\GitHub\spring-cloud-azure\spring-cloud-azure-perf-test\eventhubs-produce-perf-test\target\classes;E:\GitHub\spring-cloud-azure\spring-cloud-azure-stream-binder\spring-cloud-azure-eventhubs-stream-binder\target\classes;E:\GitHub\spring-cloud-azure\spring-cloud-azure-starters\spring-cloud-starter-azure-eventhubs\target\classes;E:\GitHub\spring-cloud-azure\spring-integration-azure\spring-integration-eventhubs\target\classes;E:\GitHub\spring-cloud-azure\spring-integration-azure\spring-integration-azure-core\target\classes;E:\GitHub\spring-cloud-azure\spring-cloud-azure-messaging\target\classes;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-eventhubs-eph\2.4.0\azure-eventhubs-eph-2.4.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-eventhubs\2.2.0\azure-eventhubs-2.2.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\qpid\proton-j\0.31.0\proton-j-0.31.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\qpid-proton-j-extensions\1.1.0\qpid-proton-j-extensions-1.1.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-storage\8.0.0\azure-storage-8.0.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.9.8\jackson-core-2.9.8.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\commons\commons-lang3\3.8.1\commons-lang3-3.8.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-keyvault-core\1.0.0\azure-keyvault-core-1.0.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\cloud\spring-cloud-stream\2.1.0.RELEASE\spring-cloud-stream-2.1.0.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\boot\spring-boot-starter-validation\2.1.2.RELEASE\spring-boot-starter-validation-2.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\9.0.14\tomcat-embed-el-9.0.14.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-messaging\5.1.4.RELEASE\spring-messaging-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-beans\5.1.4.RELEASE\spring-beans-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\integration\spring-integration-core\5.1.2.RELEASE\spring-integration-core-5.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-aop\5.1.4.RELEASE\spring-aop-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-context\5.1.4.RELEASE\spring-context-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-expression\5.1.4.RELEASE\spring-expression-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-tx\5.1.4.RELEASE\spring-tx-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\io\projectreactor\reactor-core\3.2.5.RELEASE\reactor-core-3.2.5.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\reactivestreams\reactive-streams\1.0.2\reactive-streams-1.0.2.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\integration\spring-integration-jmx\5.1.2.RELEASE\spring-integration-jmx-5.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-tuple\1.0.0.RELEASE\spring-tuple-1.0.0.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\esotericsoftware\kryo-shaded\3.0.3\kryo-shaded-3.0.3.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\esotericsoftware\minlog\1.3.0\minlog-1.3.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.9.8\jackson-databind-2.9.8.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.9.0\jackson-annotations-2.9.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\integration\spring-integration-tuple\1.0.0.RELEASE\spring-integration-tuple-1.0.0.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\retry\spring-retry\1.2.3.RELEASE\spring-retry-1.2.3.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\cloud\spring-cloud-function-context\2.0.0.RELEASE\spring-cloud-function-context-2.0.0.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\cloud\spring-cloud-function-core\2.0.0.RELEASE\spring-cloud-function-core-2.0.0.RELEASE.jar;E:\GitHub\spring-cloud-azure\spring-cloud-azure-autoconfigure\target\classes;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\2.1.2.RELEASE\spring-boot-autoconfigure-2.1.2.RELEASE.jar;E:\GitHub\spring-cloud-azure\spring-cloud-azure-context\target\classes;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\boot\spring-boot-starter-aop\2.1.2.RELEASE\spring-boot-starter-aop-2.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\aspectj\aspectjweaver\1.9.2\aspectjweaver-1.9.2.jar;C:\Users\zhonzh.FAREAST\.m2\repository\commons-io\commons-io\2.6\commons-io-2.6.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure\1.14.0\azure-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-client-runtime\1.6.0\azure-client-runtime-1.6.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\rest\client-runtime\1.6.0\client-runtime-1.6.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\retrofit2\retrofit\2.4.0\retrofit-2.4.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\okhttp3\okhttp\3.8.1\okhttp-3.8.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\okio\okio\1.13.0\okio-1.13.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\okhttp3\logging-interceptor\3.8.1\logging-interceptor-3.8.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\okhttp3\okhttp-urlconnection\3.11.0\okhttp-urlconnection-3.11.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\retrofit2\converter-jackson\2.4.0\converter-jackson-2.4.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-joda\2.9.8\jackson-datatype-joda-2.9.8.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\squareup\retrofit2\adapter-rxjava\2.4.0\adapter-rxjava-2.4.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-client-authentication\1.6.0\azure-client-authentication-1.6.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\adal4j\1.1.2\adal4j-1.1.2.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\nimbusds\oauth2-oidc-sdk\4.5\oauth2-oidc-sdk-4.5.jar;C:\Users\zhonzh.FAREAST\.m2\repository\javax\mail\mail\1.4.7\mail-1.4.7.jar;C:\Users\zhonzh.FAREAST\.m2\repository\javax\activation\activation\1.1\activation-1.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\net\jcip\jcip-annotations\1.0\jcip-annotations-1.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\nimbusds\lang-tag\1.4\lang-tag-1.4.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\nimbusds\nimbus-jose-jwt\3.1.2\nimbus-jose-jwt-3.1.2.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\bouncycastle\bcprov-jdk15on\1.51\bcprov-jdk15on-1.51.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-annotations\1.2.0\azure-annotations-1.2.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-resources\1.14.0\azure-mgmt-resources-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\io\reactivex\rxjava\1.3.8\rxjava-1.3.8.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-storage\1.14.0\azure-mgmt-storage-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-network\1.14.0\azure-mgmt-network-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-compute\1.14.0\azure-mgmt-compute-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-graph-rbac\1.14.0\azure-mgmt-graph-rbac-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-keyvault\1.14.0\azure-mgmt-keyvault-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-keyvault\1.0.0\azure-keyvault-1.0.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-keyvault-webkey\1.0.0\azure-keyvault-webkey-1.0.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-batch\1.14.0\azure-mgmt-batch-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-trafficmanager\1.14.0\azure-mgmt-trafficmanager-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-dns\1.14.0\azure-mgmt-dns-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-redis\1.14.0\azure-mgmt-redis-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-appservice\1.14.0\azure-mgmt-appservice-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-locks\1.14.0\azure-mgmt-locks-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-eventhub\1.14.0\azure-mgmt-eventhub-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-cdn\1.14.0\azure-mgmt-cdn-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-sql\1.14.0\azure-mgmt-sql-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-containerinstance\1.14.0\azure-mgmt-containerinstance-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-containerregistry\1.14.0\azure-mgmt-containerregistry-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-containerservice\1.14.0\azure-mgmt-containerservice-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-cosmosdb\1.14.0\azure-mgmt-cosmosdb-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-search\1.14.0\azure-mgmt-search-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-msi\1.14.0\azure-mgmt-msi-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-monitor\1.14.0\azure-mgmt-monitor-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-servicebus\1.14.0\azure-mgmt-servicebus-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\joda-time\joda-time\2.10.1\joda-time-2.10.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\azure-mgmt-batchai\1.14.0\azure-mgmt-batchai-1.14.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\microsoft\azure\applicationinsights-core\2.0.1\applicationinsights-core-2.0.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\eu\infomas\annotation-detector\3.0.5\annotation-detector-3.0.5.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\httpcomponents\httpclient\4.5.6\httpclient-4.5.6.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\httpcomponents\httpcore\4.4.10\httpcore-4.4.10.jar;C:\Users\zhonzh.FAREAST\.m2\repository\commons-codec\commons-codec\1.11\commons-codec-1.11.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\google\guava\guava\20.0\guava-20.0.jar;E:\GitHub\spring-cloud-azure\spring-cloud-azure-stream-binder\spring-cloud-azure-stream-binder-test\target\classes;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\cloud\spring-cloud-stream-binder-test\2.1.0.RELEASE\spring-cloud-stream-binder-test-2.1.0.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\integration\spring-integration-test\5.1.2.RELEASE\spring-integration-test-5.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\integration\spring-integration-test-support\5.1.2.RELEASE\spring-integration-test-support-5.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-web\5.1.4.RELEASE\spring-web-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\boot\spring-boot-starter-logging\2.1.2.RELEASE\spring-boot-starter-logging-2.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\ch\qos\logback\logback-classic\1.2.3\logback-classic-1.2.3.jar;C:\Users\zhonzh.FAREAST\.m2\repository\ch\qos\logback\logback-core\1.2.3\logback-core-1.2.3.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\slf4j\slf4j-api\1.7.25\slf4j-api-1.7.25.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.11.1\log4j-to-slf4j-2.11.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\apache\logging\log4j\log4j-api\2.11.1\log4j-api-2.11.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\slf4j\jul-to-slf4j\1.7.25\jul-to-slf4j-1.7.25.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\objenesis\objenesis\2.5\objenesis-2.5.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\hibernate\validator\hibernate-validator\6.0.12.Final\hibernate-validator-6.0.12.Final.jar;C:\Users\zhonzh.FAREAST\.m2\repository\javax\validation\validation-api\2.0.1.Final\validation-api-2.0.1.Final.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\jboss\logging\jboss-logging\3.3.2.Final\jboss-logging-3.3.2.Final.jar;C:\Users\zhonzh.FAREAST\.m2\repository\com\fasterxml\classmate\1.4.0\classmate-1.4.0.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\boot\spring-boot-starter\2.1.2.RELEASE\spring-boot-starter-2.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\boot\spring-boot\2.1.2.RELEASE\spring-boot-2.1.2.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\javax\annotation\javax.annotation-api\1.3.2\javax.annotation-api-1.3.2.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23.jar;C:\Users\zhonzh.FAREAST\.m2\repository\net\minidev\json-smart\2.3\json-smart-2.3.jar;C:\Users\zhonzh.FAREAST\.m2\repository\net\minidev\accessors-smart\1.2\accessors-smart-1.2.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\ow2\asm\asm\5.0.4\asm-5.0.4.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\assertj\assertj-core\3.11.1\assertj-core-3.11.1.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\hamcrest\hamcrest-library\1.3\hamcrest-library-1.3.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-core\5.1.4.RELEASE\spring-core-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-jcl\5.1.4.RELEASE\spring-jcl-5.1.4.RELEASE.jar;C:\Users\zhonzh.FAREAST\.m2\repository\org\springframework\spring-test\5.1.4.RELEASE\spring-test-5.1.4.RELEASE.jar" com.example.EventHubBinderProducePerfTest
+Total 2 records read, 0.4 records/sec (0.3905 KB/sec).
+Total 19 records read, 3.4 records/sec (3.3203 KB/sec).
+Total 38 records read, 3.8 records/sec (3.7102 KB/sec).
+Total 56 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 74 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 92 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 110 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 128 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 146 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 163 records read, 3.4 records/sec (3.3210 KB/sec).
+Total 181 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 199 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 217 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 235 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 253 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 271 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 289 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 307 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 326 records read, 3.8 records/sec (3.7117 KB/sec).
+Total 344 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 362 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 380 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 399 records read, 3.8 records/sec (3.7109 KB/sec).
+Total 416 records read, 3.4 records/sec (3.3210 KB/sec).
+Total 435 records read, 3.8 records/sec (3.7109 KB/sec).
+Total 453 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 470 records read, 3.4 records/sec (3.3203 KB/sec).
+Total 488 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 506 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 523 records read, 3.4 records/sec (3.3203 KB/sec).
+Total 541 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 558 records read, 3.4 records/sec (3.3203 KB/sec).
+Total 576 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 594 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 612 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 630 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 648 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 666 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 684 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 702 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 719 records read, 3.4 records/sec (3.3203 KB/sec).
+Total 725 records read, 1.2 records/sec (1.1714 KB/sec).
+Total 726 records read, 0.2 records/sec (0.1954 KB/sec).
+Total 739 records read, 2.6 records/sec (2.5391 KB/sec).
+Total 757 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 775 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 793 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 811 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 829 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 846 records read, 3.4 records/sec (3.3190 KB/sec).
+Total 863 records read, 3.4 records/sec (3.3216 KB/sec).
+Total 881 records read, 3.6 records/sec (3.5149 KB/sec).
+Total 897 records read, 3.2 records/sec (3.1244 KB/sec).
+Total 915 records read, 3.6 records/sec (3.5170 KB/sec).
+Total 933 records read, 3.6 records/sec (3.5156 KB/sec).
+Total 950 records read, 3.4 records/sec (3.3190 KB/sec).
+Total 968 records read, 3.6 records/sec (3.5163 KB/sec).
+Total 986 records read, 3.6 records/sec (3.5163 KB/sec).
+
 Failed message count: 0
-1000 records sent, 3.510792 records/sec (0.00 MB/sec), 284.80 ms avg latency, 3002.00 ms max latency, 273 ms 50th, 309 ms 95th, 456 ms 99th, 3002 ms 99.9th.
-```
+
+Throughput KB/sec
+=====================
+Min : 0.1954
+Max : 3.7117
+Average : 3.3203
+50 : 3.5156
+99 : 3.7113
+90 : 3.5163
+95 : 3.7103
+
+nMsg/sec
+=====================
+Min : 0.2001
+Max : 3.8008
+Average : 3.4000
+50 : 3.6000
+99 : 3.8003
+90 : 3.6007
+95 : 3.7994
+
+Latency (ms)
+=====================
+Min : 250.0000
+Max : 8025.0000
+Average : 294.0500
+50 : 270.0000
+99 : 388.0100
+90 : 310.1000
+95 : 340.0000
+
