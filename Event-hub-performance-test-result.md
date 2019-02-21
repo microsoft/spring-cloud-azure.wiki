@@ -1,4 +1,4 @@
-
+```
 Total 2 records read, 0.4 records/sec (0.3905 KB/sec).
 Total 19 records read, 3.4 records/sec (3.3203 KB/sec).
 Total 38 records read, 3.8 records/sec (3.7102 KB/sec).
@@ -57,7 +57,7 @@ Total 933 records read, 3.6 records/sec (3.5156 KB/sec).
 Total 950 records read, 3.4 records/sec (3.3190 KB/sec).
 Total 968 records read, 3.6 records/sec (3.5163 KB/sec).
 Total 986 records read, 3.6 records/sec (3.5163 KB/sec).
-
+```
 Failed message count: 0
 
 Throughput KB/sec
