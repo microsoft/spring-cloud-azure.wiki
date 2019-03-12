@@ -1,3 +1,9 @@
+Event hubs Properties
+=====================
+| Price Tier | Partition | Throughput Units |  Check point storage type |
+| -- | -- | -- | -- |
+| Standard | 2 | 1 | Storage account |
+
 Produce Throughput KB/sec
 =====================
 |Average|Min|Max|50|99|90|95|
